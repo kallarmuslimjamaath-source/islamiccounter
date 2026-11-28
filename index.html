@@ -1,1853 +1,1138 @@
 <!DOCTYPE html>
 <html lang="ml">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>കള്ളാർ മുസ്ലിം ജമാഅത്ത് - ദിക്ർ, സ്വലാത്ത് &amp; ഖത്മ് ഖുർആൻ ട്രാക്കർ</title>
-    
-    <!-- Google Fonts: Noto Sans Malayalam & Amiri for Arabic -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Noto Sans Malayalam"', 'sans-serif'],
-                        arabic: ['"Amiri"', 'serif'],
-                    },
-                    colors: {
-                        emerald: {
-                            850: '#064e3b',
-                            900: '#043927',
-                            950: '#022c22',
-                        },
-                        gold: {
-                            400: '#fbbf24',
-                            500: '#f59e0b',
-                            600: '#d97706',
-                        },
-                        ivory: {
-                            50: '#fefce8',
-                            100: '#fef9c3',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>കള്ളാർ മുസ്ലിം ജമാഅത്ത് - ദിക്ർ & ഖത്മ് ട്രാക്കർ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@500;600;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(145deg, #06281e 0%, #0d4736 50%, #072920 100%);
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --emerald-main: #059669;
+      --emerald-dark: #047857;
+      --emerald-shadow: #022c22;
+      --gold-main: #f59e0b;
+      --gold-dark: #b45309;
+      --gold-shadow: #78350f;
+      --blue-main: #2563eb;
+      --blue-shadow: #1e3a8a;
+      --purple-main: #7c3aed;
+      --purple-shadow: #4c1d95;
+      --rose-main: #e11d48;
+      --rose-shadow: #881337;
+    }
 
-    <style>
-        /* Custom styles for tactile feel, animations, and Islamic patterns */
-        body {
-            font-family: 'Noto Sans Malayalam', sans-serif;
-            background-color: #f8fafc;
-            background-image: radial-gradient(rgba(6, 78, 59, 0.04) 1px, transparent 1px);
-            background-size: 20px 20px;
-            -webkit-tap-highlight-color: transparent;
-            user-select: none;
-        }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
 
-        .arabic-text {
-/* ... existing code ... -->
-        .auto-active-ring {
-            animation: autoPulse 1.5s infinite;
-        }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Malayalam', sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      color: #1e293b;
+      padding-bottom: 30px;
+    }
 
-        /* Subtle Islamic Geometric Card Border Accent */
-        .islamic-card-border {
-            border-top: 3px solid #d97706;
-        }
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
+      color: #fff;
+      text-align: center;
+      padding: 16px 12px 18px;
+      border-bottom: 4px solid #f59e0b;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      border-radius: 0 0 24px 24px;
+    }
 
-        /* Hide scrollbars cleanly */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-    </style>
+    .bismillah {
+      font-family: 'Amiri', serif;
+      font-size: 1.45rem;
+      color: #fde68a;
+      margin-bottom: 2px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .app-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+    }
+
+    .app-subtitle {
+      font-size: 0.82rem;
+      color: #a7f3d0;
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    /* 3D Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 10px 4px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .tab-btn span.icon {
+      font-size: 1.25rem;
+    }
+
+    .tab-btn.t-dikr {
+      background: linear-gradient(180deg, #10b981, #059669);
+      box-shadow: 0 5px 0 #064e3b, 0 8px 15px rgba(0,0,0,0.3);
+    }
+    .tab-btn.t-saved {
+      background: linear-gradient(180deg, #3b82f6, #2563eb);
+      box-shadow: 0 5px 0 #1e3a8a, 0 8px 15px rgba(0,0,0,0.3);
+    }
+    .tab-btn.t-khatham {
+      background: linear-gradient(180deg, #a855f7, #7c3aed);
+      box-shadow: 0 5px 0 #4c1d95, 0 8px 15px rgba(0,0,0,0.3);
+    }
+    .tab-btn.t-wa {
+      background: linear-gradient(180deg, #22c55e, #16a34a);
+      box-shadow: 0 5px 0 #14532d, 0 8px 15px rgba(0,0,0,0.3);
+    }
+
+    .tab-btn:active, .tab-btn.active {
+      transform: translateY(4px);
+    }
+
+    .tab-btn.active {
+      outline: 3px solid #fde047;
+      box-shadow: 0 1px 0 #000 !important;
+    }
+
+    .tab-section {
+      display: none;
+    }
+    .tab-section.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 3D Main Card */
+    .card-3d {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 10px 0 #cbd5e1, 0 18px 30px rgba(0,0,0,0.45);
+      margin-bottom: 18px;
+      border: 2px solid #ffffff;
+    }
+
+    /* Dikr Selector */
+    .dikr-select-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    select, input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0f172a;
+      background: #f8fafc;
+      outline: none;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      border-color: #059669;
+      background: #fff;
+    }
+
+    .dikr-arabic-banner {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 10px;
+      text-align: center;
+      margin-bottom: 14px;
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.8);
+    }
+
+    .dikr-arabic-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.55rem;
+      color: #78350f;
+      line-height: 1.5;
+    }
+
+    /* Digital 3D LCD Display */
+    .counter-screen {
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+      border-radius: 20px;
+      padding: 16px 12px;
+      text-align: center;
+      border: 4px solid #334155;
+      box-shadow: inset 0 6px 14px rgba(0,0,0,0.8), 0 4px 10px rgba(0,0,0,0.2);
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .target-badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.2);
+      color: #fbbf24;
+      border: 1px solid #f59e0b;
+      padding: 3px 12px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .count-number {
+      font-size: 3.7rem;
+      font-weight: 800;
+      color: #34d399;
+      text-shadow: 0 0 18px rgba(52, 211, 153, 0.55);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      word-break: break-all;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: #334155;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #fbbf24);
+      transition: width 0.2s ease;
+    }
+
+    /* GIANT 3D COLOURFUL TAP BUTTON */
+    .tap-btn-wrapper {
+      display: flex;
+      justify-content: center;
+      margin: 18px 0;
+    }
+
+    .btn-3d-tap {
+      width: 195px;
+      height: 195px;
+      border-radius: 50%;
+      border: 6px solid #fde68a;
+      background: radial-gradient(circle at 30% 30%, #34d399 0%, #059669 55%, #064e3b 100%);
+      color: #ffffff;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 12px 0 #022c22,
+        0 16px 0 #b45309,
+        0 24px 35px rgba(0, 0, 0, 0.55),
+        inset 0 8px 16px rgba(255, 255, 255, 0.55);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-3d-tap::after {
+      content: "";
+      position: absolute;
+      top: 8%;
+      left: 18%;
+      width: 64%;
+      height: 28%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0));
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .btn-3d-tap:active, .btn-3d-tap.pressed {
+      transform: translateY(11px) scale(0.97);
+      box-shadow:
+        0 2px 0 #022c22,
+        0 4px 0 #b45309,
+        0 8px 15px rgba(0, 0, 0, 0.4),
+        inset 0 4px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .tap-main-text {
+      font-size: 1.75rem;
+      font-weight: 800;
+      text-shadow: 0 3px 6px rgba(0,0,0,0.5);
+    }
+
+    .tap-sub-text {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fef08a;
+      margin-top: 2px;
+    }
+
+    /* 3D Action Buttons Grid */
+    .btn-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn-3d {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.08s, box-shadow 0.08s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-3d:active {
+      transform: translateY(4px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #fbbf24, #d97706);
+      color: #1e1b18;
+      box-shadow: 0 5px 0 #78350f, 0 8px 14px rgba(0,0,0,0.25);
+    }
+    .btn-gold:active { box-shadow: 0 1px 0 #78350f; }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #60a5fa, #2563eb);
+      box-shadow: 0 5px 0 #1e3a8a, 0 8px 14px rgba(0,0,0,0.25);
+    }
+    .btn-blue:active { box-shadow: 0 1px 0 #1e3a8a; }
+
+    .btn-purple {
+      background: linear-gradient(180deg, #c084fc, #7c3aed);
+      box-shadow: 0 5px 0 #4c1d95, 0 8px 14px rgba(0,0,0,0.25);
+    }
+    .btn-purple:active { box-shadow: 0 1px 0 #4c1d95; }
+
+    .btn-emerald {
+      background: linear-gradient(180deg, #34d399, #059669);
+      box-shadow: 0 5px 0 #064e3b, 0 8px 14px rgba(0,0,0,0.25);
+    }
+    .btn-emerald:active { box-shadow: 0 1px 0 #064e3b; }
+
+    .btn-rose {
+      background: linear-gradient(180deg, #fb7185, #e11d48);
+      box-shadow: 0 5px 0 #881337, 0 8px 14px rgba(0,0,0,0.25);
+    }
+    .btn-rose:active { box-shadow: 0 1px 0 #881337; }
+
+    .btn-wa {
+      background: linear-gradient(180deg, #4ade80, #16a34a);
+      box-shadow: 0 5px 0 #14532d, 0 8px 14px rgba(0,0,0,0.25);
+      font-size: 0.98rem;
+      padding: 14px;
+      width: 100%;
+    }
+    .btn-wa:active { box-shadow: 0 1px 0 #14532d; }
+
+    /* Auto Mode Box */
+    .auto-box {
+      background: #f1f5f9;
+      border-radius: 16px;
+      padding: 12px;
+      border: 2px solid #cbd5e1;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Saved Items & Khatham Cards */
+    .item-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-left: 6px solid #059669;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    }
+
+    .item-card.khatham-card {
+      border-left-color: #7c3aed;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .item-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: #0f172a;
+    }
+
+    .item-meta {
+      font-size: 0.8rem;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .item-count-pill {
+      background: #064e3b;
+      color: #fde047;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.95rem;
+    }
+
+    /* 30 Juz Grid */
+    .juz-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin: 12px 0;
+    }
+
+    .juz-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 2px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      background: #e2e8f0;
+      color: #334155;
+      box-shadow: 0 3px 0 #94a3b8;
+      transition: transform 0.08s;
+    }
+
+    .juz-btn.done {
+      background: linear-gradient(180deg, #34d399, #059669);
+      color: #fff;
+      box-shadow: 0 3px 0 #064e3b;
+    }
+
+    .juz-btn:active {
+      transform: translateY(2px);
+    }
+
+    /* WhatsApp Checklist */
+    .wa-check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f1f5f9;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .wa-check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #16a34a;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fde047;
+      padding: 10px 20px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      z-index: 999;
+      display: none;
+    }
+  </style>
 </head>
-<body class="text-slate-800 pb-28 min-h-screen flex flex-col">
+<body>
 
-    <!-- Top Header -->
-    <header class="islamic-pattern text-white shadow-lg sticky top-0 z-30 border-b-2 border-amber-400/70">
-        <div class="max-w-[480px] mx-auto px-4 py-3.5 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <!-- Mosque / Crescent Emblem SVG -->
-                <div class="w-11 h-11 rounded-2xl bg-amber-400/20 border border-amber-300/60 flex items-center justify-center shrink-0 shadow-inner">
-                    <svg class="w-7 h-7 text-amber-300" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2C11.4 2 11 2.4 11 3V4.1C8.2 4.6 6 7 6 10V13H4V21H20V13H18V10C18 7 15.8 4.6 13 4.1V3C13 2.4 12.6 2 12 2ZM12 6C14.2 6 16 7.8 16 10V13H8V10C8 7.8 9.8 6 12 6ZM10 16H14V19H10V16Z"/>
-                    </svg>
-                </div>
-                <div>
-                    <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-amber-300 leading-tight">
-                        കള്ളാർ മുസ്ലിം ജമാഅത്ത്
-                    </h1>
-                    <p class="text-[11px] sm:text-xs text-emerald-100 font-medium">
-                        ദിക്ർ, സ്വലാത്ത് &amp; ഖത്മ് ഖുർആൻ ട്രാക്കർ
-                    </p>
-                </div>
-            </div>
+  <header class="app-header">
+    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <h1 class="app-title">കള്ളാർ മുസ്ലിം ജമാഅത്ത്</h1>
+    <div class="app-subtitle">ദിക്ർ • സ്വലാത്ത് • ഖത്മ് ഖുർആൻ ട്രാക്കർ</div>
+  </header>
 
-            <!-- Sound Toggle Button -->
-            <button id="soundToggleBtn" onclick="toggleSound()" title="ശബ്ദം ഓൺ/ഓഫ്" class="p-2.5 rounded-xl bg-emerald-800/80 hover:bg-emerald-700 border border-emerald-600/60 text-amber-300 transition active:scale-95">
-                <svg id="soundOnIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
-                </svg>
-                <svg id="soundOffIcon" class="w-5 h-5 hidden text-emerald-300/60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
-                </svg>
-            </button>
-        </div>
-    </header>
-
-    <!-- Main Content Container -->
-    <main class="flex-1 max-w-[480px] w-full mx-auto px-3.5 pt-4 space-y-4">
-
-        <!-- ==================== TAB 1: DIGITAL TASBIH COUNTER ==================== -->
-        <section id="tab-counter" class="space-y-4">
-            
-            <!-- Active Session / Dikr Selector Card -->
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-100 islamic-card-border space-y-3">
-                <div class="flex items-center justify-between">
-                    <label for="dikrSelect" class="text-xs font-bold text-emerald-900">
-                        ചൊല്ലുന്ന ദിക്ർ / സ്വലാത്ത് തിരഞ്ഞെടുക്കുക:
-                    </label>
-                    <span id="activeSessionBadge" class="hidden text-xs font-semibold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full border border-amber-300">
-                        സേവ് ചെയ്തത് തുടരുന്നു
-                    </span>
-                </div>
-
-                <select id="dikrSelect" onchange="handleDikrChange()" class="w-full p-3 rounded-xl bg-ivory-50 border border-emerald-200 text-emerald-950 font-bold text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-emerald-600">
-                    <option value="സ്വലാത്ത് (اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ)">സ്വലാത്ത് (അല്ലാഹുമ്മ സ്വല്ലി അലാ മുഹമ്മദ്)</option>
-                    <option value="ഇസ്തിഗ്ഫാർ (أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ)">ഇസ്തിഗ്ഫാർ (അസ്തഗ്ഫിറുള്ളാഹൽ അളീം)</option>
-                    <option value="തഹ്‌ലീൽ (لَا إِلَٰهَ إِلَّا اللَّهُ)">തഹ്‌ലീൽ (ലാ ഇലാഹ ഇല്ലല്ലാഹ്)</option>
-                    <option value="സുബ്ഹാനല്ലാഹ് (سُبْحَانَ اللَّهِ)">സുബ്ഹാനല്ലാഹ് (سُبْحَانَ اللَّهِ)</option>
-                    <option value="അൽഹംദുലില്ലാഹ് (الْحَمْدُ لِلَّهِ)">അൽഹംദുലില്ലാഹ് (الْحَمْدُ لِلَّهِ)</option>
-                    <option value="അല്ലാഹു അക്ബർ (اللَّهُ أَكْبَرُ)">അല്ലാഹു അക്ബർ (اللَّهُ أَكْبَرُ)</option>
-                    <option value="സുബ്ഹാനല്ലാഹി വബിഹംദിഹി">സുബ്ഹാനല്ലാഹി വബിഹംദിഹി</option>
-                    <option value="ഹസ്ബുനല്ലാഹു വനിഅ്മൽ വകീൽ">ഹസ്ബുനല്ലാഹു വനിഅ്മൽ വകീൽ</option>
-                    <option value="custom">✏️ ഇഷ്ടമുള്ളത് ടൈപ്പ് ചെയ്യുക...</option>
-                </select>
-
-                <!-- Custom Dikr Input (shown when 'custom' selected) -->
-                <div id="customDikrBox" class="hidden">
-                    <input type="text" id="customDikrInput" oninput="updateCustomDikrName()" placeholder="ദിക്റിന്റെയോ സ്വലാത്തിന്റെയോ പേര് എഴുതുക..." class="w-full p-3 rounded-xl border border-amber-400 bg-ivory-50 text-slate-900 font-semibold text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-amber-500">
-                </div>
-
-                <!-- Intention / Deceased Name Input directly visible -->
-                <div>
-                    <label for="activeIntentionInput" class="block text-[11px] font-bold text-slate-600 mb-1">
-                        ആരുടെ പേരിലാണ് / നിയ്യത്ത് (ഉദാ: മരണപ്പെട്ട ഉപ്പയുടെ പേരിൽ):
-                    </label>
-                    <input type="text" id="activeIntentionInput" oninput="updateActiveIntention()" placeholder="പേര് അല്ലെങ്കിൽ നിയ്യത്ത് എഴുതുക (നിർബന്ധമില്ല)..." class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 font-semibold text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
-                </div>
-
-                <!-- Optional Dedication Name Display if continuing a saved session -->
-                <div id="currentDedicationBanner" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 flex items-center justify-between">
-                    <div class="text-xs text-emerald-900">
-                        <span class="font-semibold">തുടരുന്ന സെഷൻ:</span> 
-                        <span id="currentDedicationText" class="font-bold text-emerald-800"></span>
-                    </div>
-                    <button onclick="clearLoadedSession()" class="text-xs text-rose-600 font-bold underline ml-2 shrink-0">പുതിയതാക്കുക</button>
-                </div>
-            </div>
-
-            <!-- Extra-Large Unlimited Digital Count Display (Supports 1,00,000+) -->
-            <div class="bg-gradient-to-b from-emerald-900 to-emerald-950 rounded-3xl p-5 text-center shadow-lg border-2 border-amber-400/60 relative overflow-hidden">
-                <div class="flex justify-between items-center text-xs text-emerald-100 mb-1.5 gap-2">
-                    <span class="font-bold">ആകെ എണ്ണം</span>
-                    <div class="flex items-center space-x-1.5">
-                        <label for="targetSelect" class="text-[11px] text-amber-300 font-bold">ലക്ഷ്യം:</label>
-                        <select id="targetSelect" onchange="handleTargetSelectChange()" class="bg-emerald-800 border border-amber-400/50 text-amber-200 text-xs font-bold rounded-lg px-2 py-1 focus:outline-none">
-                            <option value="0">പരിധിയില്ല</option>
-                            <option value="100">100</option>
-                            <option value="1000">1,000</option>
-                            <option value="10000">10,000</option>
-                            <option value="100000" selected>1,00,000 (ഒരു ലക്ഷം)</option>
-                            <option value="custom">ഇഷ്ടമുള്ള എണ്ണം</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Custom Target Input Row -->
-                <div id="customTargetBox" class="hidden mb-2 flex items-center justify-end space-x-2">
-                    <input type="number" id="customTargetInput" min="1" max="10000000" oninput="updateCustomTarget()" placeholder="ലക്ഷ്യം എഴുതുക (ഉദാ: 50000)" class="w-44 px-2.5 py-1 rounded-lg bg-emerald-950 border border-amber-400 text-amber-200 text-xs font-bold text-right focus:outline-none">
-                </div>
-
-                <!-- Giant Responsive Number Readout (Auto-scales for 6-7 digits like 1,00,000) -->
-                <div class="min-h-[4.5rem] sm:min-h-[5.5rem] flex items-center justify-center my-1 overflow-hidden">
-                    <div id="counterDisplay" class="text-5xl sm:text-6xl font-extrabold text-white tracking-tight font-mono tabular-nums drop-shadow leading-none">
-                        0
-                    </div>
-                </div>
-
-                <!-- Target Cycle Progress Bar -->
-                <div id="targetProgressSection" class="mt-3 space-y-1.5">
-                    <div class="w-full bg-emerald-800/70 h-2.5 rounded-full overflow-hidden">
-                        <div id="targetProgressBar" class="bg-amber-400 h-full transition-all duration-200" style="width: 0%"></div>
-                    </div>
-                    <div class="flex justify-between items-center text-[11px] text-emerald-200 px-0.5">
-                        <span id="cycleCountText">0 / 1,00,000</span>
-                        <span id="milestoneCountText" class="text-amber-300 font-bold">0 ലക്ഷ്യം പൂർത്തിയായി</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tactile Main Tap Button Area -->
-            <div class="flex flex-col items-center justify-center py-1">
-                <button id="mainTapBtn" onclick="incrementCounter(event)" class="tasbih-btn relative overflow-hidden w-44 h-44 sm:w-48 sm:h-48 rounded-full flex flex-col items-center justify-center text-white border-4 border-amber-300/80 cursor-pointer select-none">
-                    <span class="text-2xl sm:text-3xl font-extrabold tracking-wide drop-shadow">ചൊല്ലുക</span>
-                    <span class="text-xs text-emerald-100 mt-1 font-semibold opacity-95">+1 എണ്ണാൻ അമർത്തുക</span>
-                </button>
-            </div>
-
-            <!-- Manual Bulk Add (+ എണ്ണം ചേർക്കുക) for Physical Tasbih / Large Counts -->
-            <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-emerald-100 space-y-2.5">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-extrabold text-emerald-950">+ എണ്ണം നേരിട്ട് ചേർക്കുക</span>
-                    <span class="text-[11px] text-slate-500">തസ്ബീഹ് മാലയിൽ ചൊല്ലിയത് ചേർക്കാൻ</span>
-                </div>
-                <div class="grid grid-cols-3 gap-2">
-                    <button onclick="addBulkCount(100)" class="py-2.5 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-extrabold text-xs sm:text-sm transition active:scale-95">
-                        + 100
-                    </button>
-                    <button onclick="addBulkCount(1000)" class="py-2.5 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-extrabold text-xs sm:text-sm transition active:scale-95">
-                        + 1,000
-                    </button>
-                    <button onclick="openBulkAddModal()" class="py-2.5 px-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-extrabold text-xs sm:text-sm transition active:scale-95">
-                        + മറ്റു എണ്ണം
-                    </button>
-                </div>
-            </div>
-
-            <!-- Auto Mode (ഓട്ടോ മോഡ്) Control Card -->
-            <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-emerald-100">
-                <div class="flex items-center justify-between flex-wrap gap-2">
-                    <div class="flex items-center space-x-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500" id="autoStatusDot"></span>
-                        <div>
-                            <h3 class="text-sm font-bold text-slate-800">ഓട്ടോ മോഡ്</h3>
-                            <p class="text-[11px] text-slate-500">തൊടാതെ തന്നെ തനിയെ എണ്ണാൻ</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center space-x-2">
-                        <!-- Speed Selector -->
-                        <select id="autoSpeedSelect" onchange="updateAutoSpeed()" class="p-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700 focus:outline-none">
-                            <option value="1000">1 സെക്കന്റ്</option>
-                            <option value="1500" selected>1.5 സെക്കന്റ്</option>
-                            <option value="2000">2 സെക്കന്റ്</option>
-                            <option value="3000">3 സെക്കന്റ്</option>
-                        </select>
-
-                        <!-- Start / Pause Auto Button -->
-                        <button id="autoToggleBtn" onclick="toggleAutoMode()" class="px-4 py-2 rounded-xl font-bold text-xs sm:text-sm bg-amber-500 hover:bg-amber-600 text-emerald-950 shadow transition flex items-center space-x-1.5 active:scale-95">
-                            <span id="autoBtnIcon">▶</span>
-                            <span id="autoBtnText">തുടങ്ങുക</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Action Buttons: Save Separate, Quick Save, Reset -->
-            <div class="grid grid-cols-2 gap-2.5 pt-1">
-                <!-- Save & Start Separate -->
-                <button onclick="openSaveModal(true)" class="col-span-2 bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3.5 px-4 rounded-2xl shadow-md flex items-center justify-center space-x-2 transition active:scale-98 border border-emerald-700">
-                    <svg class="w-5 h-5 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
-                    </svg>
-                    <span class="text-sm sm:text-base">സേവ് ചെയ്ത് പുതിയത് തുടങ്ങുക</span>
-                </button>
-
-                <!-- Save / Update Current without resetting -->
-                <button onclick="openSaveModal(false)" class="bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold py-3 px-3 rounded-2xl border border-amber-300 flex items-center justify-center space-x-1.5 transition active:scale-98 text-xs sm:text-sm">
-                    <svg class="w-4 h-4 text-amber-800 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-                    </svg>
-                    <span>ഇത് മാത്രം സേവ് ചെയ്യുക</span>
-                </button>
-
-                <!-- Reset Button -->
-                <button onclick="confirmResetCounter()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold py-3 px-3 rounded-2xl border border-rose-200 flex items-center justify-center space-x-1.5 transition active:scale-98 text-xs sm:text-sm">
-                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-                    </svg>
-                    <span>റീസെറ്റ് ചെയ്യുക</span>
-                </button>
-            </div>
-        </section>
-
-        <!-- ==================== TAB 2: SAVED COUNTERS & HISTORY ==================== -->
-        <section id="tab-saved" class="hidden space-y-4">
-            <!-- Summary Banner -->
-            <div class="bg-gradient-to-r from-emerald-800 to-emerald-900 rounded-2xl p-4 text-white shadow-md flex items-center justify-between border border-amber-400/50">
-                <div>
-                    <p class="text-xs text-emerald-100 font-medium">സേവ് ചെയ്ത ആകെ ദിക്റുകൾ</p>
-                    <h2 id="totalSavedCountDisplay" class="text-2xl sm:text-3xl font-extrabold text-amber-300 mt-0.5 tabular-nums">0</h2>
-                </div>
-                <div class="text-right space-y-1.5">
-                    <span id="savedEntriesCountBadge" class="inline-block bg-emerald-950/80 text-emerald-100 text-xs font-bold px-3 py-1 rounded-xl border border-emerald-700">
-                        0 എൻട്രികൾ
-                    </span>
-                    <div>
-                        <button onclick="switchTab('whatsapp')" class="text-[11px] bg-amber-400 text-emerald-950 font-extrabold px-2.5 py-1 rounded-lg shadow-xs">
-                            എല്ലാം ഉസ്താദിന് അയക്കാൻ →
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="flex items-center justify-between px-1">
-                <h3 class="text-base font-extrabold text-emerald-950">പ്രത്യേകം സേവ് ചെയ്തവ</h3>
-                <p class="text-xs text-slate-500">തുടർന്ന് ചൊല്ലാനും വാട്സാപ്പിൽ അയക്കാനും</p>
-            </div>
-
-            <!-- List of Saved Entries -->
-            <div id="savedListContainer" class="space-y-3">
-                <!-- Populated dynamically via JS -->
-            </div>
-        </section>
-
-        <!-- ==================== TAB 3: KHATMUL QURAN FOR DECEASED ==================== -->
-        <section id="tab-khatm" class="hidden space-y-4">
-            <!-- Info & Add Deceased Person Card -->
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-100 islamic-card-border space-y-3">
-                <div class="flex items-start space-x-3">
-                    <div class="p-2.5 bg-amber-100 text-amber-800 rounded-xl shrink-0">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h2 class="text-base font-extrabold text-emerald-950">മരണപ്പെട്ടവർക്കായുള്ള ഖത്മ് ഖുർആൻ</h2>
-                        <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">
-                            മരണപ്പെട്ട ഉറ്റവരുടെ പേര് ചേർത്ത് ഓരോ ജുസ്അ് (1 മുതൽ 30 വരെ) ഓതി തീരുന്നതിനനുസരിച്ച് അടയാളപ്പെടുത്തുക.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Add Person Form -->
-                <div class="space-y-2 pt-1">
-                    <input type="text" id="deceasedNameInput" placeholder="മരണപ്പെട്ട വ്യക്തിയുടെ പേര് എഴുതുക..." class="w-full p-3 rounded-xl bg-slate-50 border border-emerald-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600">
-                    <div class="flex space-x-2">
-                        <input type="text" id="deceasedRelationInput" placeholder="വീട്ടുപേര് / ബന്ധം (ഓപ്ഷണൽ)..." class="flex-1 p-3 rounded-xl bg-slate-50 border border-emerald-200 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600">
-                        <button onclick="addDeceasedPerson()" class="bg-emerald-800 hover:bg-emerald-900 text-white font-bold px-5 py-3 rounded-xl text-sm shadow transition shrink-0 active:scale-95">
-                            + ചേർക്കുക
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- List of Deceased Persons & Their 30 Juz Grids -->
-            <div id="khatmListContainer" class="space-y-4">
-                <!-- Populated dynamically via JS -->
-            </div>
-        </section>
-
-        <!-- ==================== TAB 4: WHATSAPP REPORT TO KHATHEEB USTHAD ==================== -->
-        <section id="tab-whatsapp" class="hidden space-y-4">
-            <!-- Header Card -->
-            <div class="bg-gradient-to-r from-emerald-900 to-emerald-950 text-white rounded-2xl p-4 shadow-md border border-amber-400/60 space-y-1">
-                <h2 class="text-base sm:text-lg font-extrabold text-amber-300">ഖത്തീബ് ഉസ്താദിന് ദുആക്കായി അയക്കുക</h2>
-                <p class="text-xs text-emerald-100 leading-relaxed">
-                    നിങ്ങൾ ചൊല്ലിയ ദിക്റുകൾ, സ്വലാത്തുകൾ, പൂർത്തിയാക്കിയ ഖത്മ് ഖുർആൻ, ദുആ ചെയ്യേണ്ടവരുടെ പേരുകൾ എന്നിവ തിരഞ്ഞെടുത്ത് ഉസ്താദിന് നേരിട്ട് വാട്സാപ്പ് ചെയ്യാം.
-                </p>
-            </div>
-
-            <!-- Khatheeb Usthad WhatsApp Number Setup -->
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-100 space-y-2.5">
-                <label for="usthadPhoneInput" class="block text-xs font-extrabold text-emerald-950">
-                    ഖത്തീബ് ഉസ്താദിന്റെ വാട്സാപ്പ് നമ്പർ (ഒരിക്കൽ സേവ് ചെയ്താൽ മതി):
-                </label>
-                <div class="flex space-x-2">
-                    <input type="tel" id="usthadPhoneInput" placeholder="ഉദാ: 919847000000 (നിർബന്ധമില്ല)" class="flex-1 p-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600">
-                    <button onclick="saveUsthadPhone()" class="bg-emerald-800 hover:bg-emerald-900 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shrink-0 active:scale-95">
-                        സേവ് ചെയ്യുക
-                    </button>
-                </div>
-                <p class="text-[11px] text-slate-500 leading-relaxed">
-                    നമ്പർ നൽകിയിട്ടില്ലെങ്കിൽ, അയക്കുന്ന സമയത്ത് വാട്സാപ്പിൽ നിന്ന് ഉസ്താദിന്റെ കോൺടാക്ട് തിരഞ്ഞെടുത്ത് അയക്കാം.
-                </p>
-            </div>
-
-            <!-- Select Saved Dhikrs & Khathams to Include -->
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-100 space-y-3">
-                <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-                    <h3 class="text-sm font-extrabold text-emerald-950">ഉൾപ്പെടുത്തേണ്ട ദിക്റുകളും ഖത്മുകളും</h3>
-                    <button onclick="toggleSelectAllReportItems()" class="text-xs font-bold text-emerald-700 underline">എല്ലാം തിരഞ്ഞെടുക്കുക</button>
-                </div>
-
-                <div id="reportSelectionList" class="space-y-2 max-h-64 overflow-y-auto pr-1">
-                    <!-- Populated dynamically via JS -->
-                </div>
-            </div>
-
-            <!-- Extra Deceased Names & Special Prayer Requests -->
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-100 space-y-3">
-                <div>
-                    <label for="senderNameInput" class="block text-xs font-extrabold text-emerald-950 mb-1">
-                        അയക്കുന്നയാളുടെ പേര് / വീട്ടുപേര് (ഓപ്ഷണൽ):
-                    </label>
-                    <input type="text" id="senderNameInput" oninput="updateReportPreview()" placeholder="ഉദാ: അബ്ദുല്ല, കള്ളാർ" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600">
-                </div>
-
-                <div>
-                    <label for="extraDuaNamesInput" class="block text-xs font-extrabold text-emerald-950 mb-1">
-                        പ്രത്യേക ദുആ ആവശ്യങ്ങൾ / മരണപ്പെട്ടവരുടെ പേരുകൾ:
-                    </label>
-                    <textarea id="extraDuaNamesInput" rows="3" oninput="updateReportPreview()" placeholder="മരണപ്പെട്ടവരുടെ പേരുകൾ, രോഗശമനത്തിനോ മറ്റു ആവശ്യങ്ങൾക്കോ ദുആ ചെയ്യേണ്ട വിവരങ്ങൾ ഇവിടെ എഴുതുക..." class="w-full p-3 rounded-xl bg-ivory-50 border border-amber-300 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
-                </div>
-            </div>
-
-            <!-- Live Message Preview -->
-            <div class="bg-emerald-50 rounded-2xl p-4 border border-emerald-200 space-y-2">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-extrabold text-emerald-900">അയക്കുന്ന സന്ദേശത്തിന്റെ രൂപം:</span>
-                    <button onclick="copyReportToClipboard()" class="text-xs font-bold text-emerald-800 bg-white px-2.5 py-1 rounded-lg border border-emerald-300 shadow-2xs active:scale-95">
-                        കോപ്പി ചെയ്യുക
-                    </button>
-                </div>
-                <pre id="whatsappPreviewBox" class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-slate-800 bg-white p-3.5 rounded-xl border border-emerald-100 leading-relaxed select-all"></pre>
-            </div>
-
-            <!-- Big WhatsApp Send Button -->
-            <button onclick="sendCombinedReportToWhatsApp()" class="w-full bg-[#128C7E] hover:bg-[#075E54] text-white font-extrabold py-4 px-5 rounded-2xl shadow-lg flex items-center justify-center space-x-2.5 transition active:scale-98 text-base">
-                <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24">
-                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-                </svg>
-                <span>ഖത്തീബ് ഉസ്താദിന് വാട്സാപ്പിൽ അയക്കുക</span>
-            </button>
-        </section>
-
-        <!-- ==================== TAB 5: ADHKAR & SWALATH READER ==================== -->
-        <section id="tab-adhkar" class="hidden space-y-4">
-            <div class="bg-emerald-900 text-white rounded-2xl p-4 shadow-sm border border-amber-400/50">
-                <h2 class="text-base font-extrabold text-amber-300">നിത്യേന ചൊല്ലേണ്ട അദ്കാറുകളും സ്വലാത്തുകളും</h2>
-                <p class="text-xs text-emerald-100 mt-1">
-                    താഴെ കൊടുത്തിരിക്കുന്ന ദിക്റുകൾ വായിക്കാനും, നേരിട്ട് കൗണ്ടറിലേക്ക് മാറ്റി എണ്ണി ചൊല്ലാനും സാധിക്കും.
-                </p>
-            </div>
-
-            <div id="adhkarCardsContainer" class="space-y-3.5">
-                <!-- Populated dynamically via JS -->
-            </div>
-        </section>
-
-        <!-- Subtle Offline Privacy Footer Badge -->
-        <footer class="pt-3 pb-4 text-center">
-            <div class="inline-flex items-center space-x-1.5 bg-emerald-50/90 border border-emerald-200/80 px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-emerald-900">
-                <svg class="w-3.5 h-3.5 text-emerald-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-                </svg>
-                <span>വിവരങ്ങൾ നിങ്ങളുടെ ഫോണിൽ മാത്രം സുരക്ഷിതമായി സേവ് ചെയ്യപ്പെടുന്നു</span>
-            </div>
-        </footer>
-
-    </main>
-
-    <!-- Bottom Fixed Navigation Bar (5 Tabs) -->
-    <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-emerald-200 shadow-[0_-4px_15px_rgba(0,0,0,0.06)] z-30">
-        <div class="max-w-[480px] mx-auto grid grid-cols-5">
-            <button onclick="switchTab('counter')" id="nav-counter" class="nav-btn flex flex-col items-center justify-center py-2 text-emerald-800 border-t-4 border-emerald-700 bg-emerald-50/70 font-bold">
-                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="9"/>
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v8m-4-4h8"/>
-                </svg>
-                <span class="text-[10px] sm:text-[11px] leading-tight">കൗണ്ടർ</span>
-            </button>
-
-            <button onclick="switchTab('saved')" id="nav-saved" class="nav-btn flex flex-col items-center justify-center py-2 text-slate-500 border-t-4 border-transparent font-medium">
-                <div class="relative">
-                    <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
-                    </svg>
-                    <span id="navSavedBadge" class="hidden absolute -top-1 -right-2 bg-amber-500 text-emerald-950 text-[9px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center">0</span>
-                </div>
-                <span class="text-[10px] sm:text-[11px] leading-tight">സേവ് ചെയ്തവ</span>
-            </button>
-
-            <button onclick="switchTab('khatm')" id="nav-khatm" class="nav-btn flex flex-col items-center justify-center py-2 text-slate-500 border-t-4 border-transparent font-medium">
-                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-                </svg>
-                <span class="text-[10px] sm:text-[11px] leading-tight">ഖത്മ്</span>
-            </button>
-
-            <button onclick="switchTab('whatsapp')" id="nav-whatsapp" class="nav-btn flex flex-col items-center justify-center py-2 text-slate-500 border-t-4 border-transparent font-medium">
-                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
-                </svg>
-                <span class="text-[10px] sm:text-[11px] leading-tight">വാട്സാപ്പ് / ദുആ</span>
-            </button>
-
-            <button onclick="switchTab('adhkar')" id="nav-adhkar" class="nav-btn flex flex-col items-center justify-center py-2 text-slate-500 border-t-4 border-transparent font-medium">
-                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                </svg>
-                <span class="text-[10px] sm:text-[11px] leading-tight">അദ്കാറുകൾ</span>
-            </button>
-        </div>
+  <div class="container">
+    <!-- 3D Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="tab-btn t-dikr active" onclick="switchTab('dikr', this)">
+        <span class="icon">📿</span>
+        <span>ദിക്ർ</span>
+      </button>
+      <button class="tab-btn t-saved" onclick="switchTab('saved', this)">
+        <span class="icon">💾</span>
+        <span>സേവ് ചെയ്തവ</span>
+      </button>
+      <button class="tab-btn t-khatham" onclick="switchTab('khatham', this)">
+        <span class="icon">📖</span>
+        <span>ഖത്മ് ഖുർആൻ</span>
+      </button>
+      <button class="tab-btn t-wa" onclick="switchTab('wa', this)">
+        <span class="icon">📲</span>
+        <span>വാട്സാപ്പ്</span>
+      </button>
     </nav>
 
-    <!-- ==================== BULK ADD MODAL (+ എണ്ണം ചേർക്കുക) ==================== -->
-    <div id="bulkAddModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-emerald-100 space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-                <h3 class="text-base sm:text-lg font-extrabold text-emerald-950">എണ്ണം നേരിട്ട് ചേർക്കുക</h3>
-                <button onclick="closeBulkAddModal()" class="text-slate-400 hover:text-slate-600 p-1">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
-            </div>
-            <p class="text-xs text-slate-600 leading-relaxed">
-                തസ്ബീഹ് മാലയിലോ മറ്റോ ഇതിനകം ചൊല്ലിയ എണ്ണം നിലവിലെ കണക്കിനോട് കൂട്ടിച്ചേർക്കാൻ താഴെ എഴുതുക:
-            </p>
-            <input type="number" id="bulkAddInput" min="1" max="1000000" placeholder="ഉദാ: 5000 അല്ലെങ്കിൽ 10000" class="w-full p-3.5 rounded-xl border border-emerald-300 bg-emerald-50/40 text-lg font-extrabold text-center text-emerald-950 focus:outline-none focus:ring-2 focus:ring-emerald-600">
-            <div class="grid grid-cols-3 gap-2">
-                <button onclick="document.getElementById('bulkAddInput').value=500" class="py-1.5 rounded-lg bg-slate-100 text-xs font-bold text-slate-700">+ 500</button>
-                <button onclick="document.getElementById('bulkAddInput').value=5000" class="py-1.5 rounded-lg bg-slate-100 text-xs font-bold text-slate-700">+ 5,000</button>
-                <button onclick="document.getElementById('bulkAddInput').value=10000" class="py-1.5 rounded-lg bg-slate-100 text-xs font-bold text-slate-700">+ 10,000</button>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5 pt-1">
-                <button onclick="closeBulkAddModal()" class="py-3 px-4 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">
-                    റദ്ദാക്കുക
-                </button>
-                <button onclick="confirmBulkAdd()" class="py-3 px-4 rounded-xl bg-emerald-800 text-white font-bold text-sm shadow-md">
-                    ചേർക്കുക
-                </button>
-            </div>
+    <!-- TAB 1: DIKR COUNTER -->
+    <section id="tab-dikr" class="tab-section active">
+      <div class="card-3d">
+        <div class="dikr-select-group">
+          <label class="field-label">ദിക്ർ / സ്വലാത്ത് തിരഞ്ഞെടുക്കുക:</label>
+          <select id="dikrSelect" onchange="onDikrChange()">
+            <option value="സ്വലാത്ത് (اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ)" data-ar="اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ">സ്വലാത്ത് (നബി ﷺ യുടെ പേരിൽ)</option>
+            <option value="ഇസ്തിഗ്ഫാർ (أَسْتَغْفِرُ اللَّهَ)" data-ar="أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ">ഇസ്തിഗ്ഫാർ (പാപമോചന തേട്ടം)</option>
+            <option value="തഹ്‌ലീൽ (لَا إِلَٰهَ إِلَّا اللَّهُ)" data-ar="لَا إِلَٰهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ">തഹ്‌ലീൽ (ലാ ഇലാഹ ഇല്ലല്ലാഹ്)</option>
+            <option value="തസ്ബീഹ് (سُبْحَانَ اللَّهِ وَبِحَمْدِهِ)" data-ar="سُبْحَانَ اللَّهِ وَبِحَمْدِهِ سُبْحَانَ اللَّهِ الْعَظِيمِ">തസ്ബീഹ് (സുബ്ഹാനല്ലാഹി വബിഹംദിഹി)</option>
+            <option value="ഹസ്ബുനല്ലാഹ് (حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ)" data-ar="حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ">ഹസ്ബുനല്ലാഹു വനിഅ്മൽ വകീൽ</option>
+            <option value="ഹൗഖഅ (لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ)" data-ar="لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ">ലാ ഹൗല വലാ ഖുവ്വത്ത ഇല്ലാ ബില്ലാഹ്</option>
+            <option value="custom" data-ar="ذِكْرُ اللَّهِ">മറ്റു ദിക്റുകൾ (സ്വന്തമായി എഴുതുക)</option>
+          </select>
+
+          <input type="text" id="customDikrInput" placeholder="ദിക്റിന്റെ പേര് ഇവിടെ എഴുതുക..." style="display:none;" />
+
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span style="font-size:0.85rem; font-weight:800; white-space:nowrap;">ലക്ഷ്യം (Target):</span>
+            <select id="targetSelect" onchange="updateDisplay()">
+              <option value="0">പരിധിയില്ല (Unlimited)</option>
+              <option value="33">33</option>
+              <option value="100">100</option>
+              <option value="1000">1,000</option>
+              <option value="10000">10,000</option>
+              <option value="100000">1,00,000 (ഒരു ലക്ഷം)</option>
+              <option value="1000000">10,00,000 (പത്ത് ലക്ഷം)</option>
+            </select>
+          </div>
         </div>
-    </div>
 
-    <!-- ==================== SAVE COUNTER MODAL ==================== -->
-    <div id="saveModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-emerald-100 space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 id="saveModalTitle" class="text-lg font-extrabold text-emerald-950">ദിക്ർ സേവ് ചെയ്യുക</h3>
-                <button onclick="closeSaveModal()" class="text-slate-400 hover:text-slate-600 p-1">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
-            </div>
+        <div class="dikr-arabic-banner">
+          <div id="arabicText" class="dikr-arabic-text">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ</div>
+        </div>
 
-            <div class="bg-emerald-50 rounded-2xl p-3.5 text-center border border-emerald-200">
-                <p id="modalDikrName" class="text-sm font-bold text-emerald-900">സ്വലാത്ത്</p>
-                <p id="modalDikrCount" class="text-3xl font-extrabold text-emerald-700 mt-1 tabular-nums">0</p>
-            </div>
+        <!-- Digital Screen -->
+        <div class="counter-screen">
+          <div id="targetBadge" class="target-badge">ആകെ എണ്ണം (പരിധിയില്ല)</div>
+          <div id="countDisplay" class="count-number">0</div>
+          <div class="progress-bar-wrap" id="progressWrap" style="display:none;">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
 
+        <!-- GIANT 3D COLOURFUL BUTTON -->
+        <div class="tap-btn-wrapper">
+          <button id="tapBtn" class="btn-3d-tap" onclick="incrementCount(1)">
+            <span class="tap-main-text">ചൊല്ലുക</span>
+            <span class="tap-sub-text">+1 എണ്ണാൻ അമർത്തുക</span>
+          </button>
+        </div>
+
+        <!-- Quick Add Large Numbers -->
+        <div class="btn-row">
+          <button class="btn-3d btn-gold" onclick="incrementCount(100)">+ 100</button>
+          <button class="btn-3d btn-blue" onclick="incrementCount(1000)">+ 1,000</button>
+          <button class="btn-3d btn-purple" onclick="addCustomAmount()">+ മറ്റു എണ്ണം</button>
+        </div>
+
+        <!-- Save & Reset Controls -->
+        <div class="btn-row-2">
+          <button class="btn-3d btn-emerald" onclick="saveAndStartNew()">💾 സേവ് & പുതിയത്</button>
+          <button class="btn-3d btn-rose" onclick="resetCounter()">🔄 റീസെറ്റ് (0)</button>
+        </div>
+
+        <!-- Auto Mode -->
+        <div class="auto-box">
+          <div style="font-size:0.85rem; font-weight:800; color:#0f172a;">
+            ⚡ ഓട്ടോ മോഡ് (തനിയെ എണ്ണാൻ):
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <select id="autoSpeed" style="width:auto; padding:6px 8px; font-size:0.8rem;">
+              <option value="1000">1 സെക്കന്റ്</option>
+              <option value="1500" selected>1.5 സെക്കന്റ്</option>
+              <option value="2000">2 സെക്കന്റ്</option>
+              <option value="3000">3 സെക്കന്റ്</option>
+            </select>
+            <button id="autoToggleBtn" class="btn-3d btn-blue" style="padding:8px 14px;" onclick="toggleAutoMode()">▶ തുടങ്ങുക</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SAVED DIKRS -->
+    <section id="tab-saved" class="tab-section">
+      <div class="card-3d">
+        <h3 style="margin-top:0; color:#064e3b;">💾 സേവ് ചെയ്ത ദിക്റുകൾ & സ്വലാത്തുകൾ</h3>
+        <p style="font-size:0.82rem; color:#475569; margin-top:-8px;">പഴയവ തുടർന്ന് ചൊല്ലാനും ഖത്തീബ് ഉസ്താദിന് അയക്കാനും സാധിക്കും.</p>
+        <div id="savedDikrList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: KHATHAMUL QURAN -->
+    <section id="tab-khatham" class="tab-section">
+      <div class="card-3d">
+        <h3 style="margin-top:0; color:#4c1d95;">📖 മരണപ്പെട്ടവരുടെ പേരിലുള്ള ഖത്മ് ഖുർആൻ</h3>
+        <div style="display:flex; gap:8px; margin-bottom:14px;">
+          <input type="text" id="deceasedNameInput" placeholder="മരണപ്പെട്ടയാളുടെ പേര് (ഉദാ: മർഹൂം അബ്ദുള്ള)" />
+          <button class="btn-3d btn-purple" style="white-space:nowrap;" onclick="addKhatham()">+ ചേർക്കുക</button>
+        </div>
+        <div id="khathamList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: WHATSAPP TO KHATHEEB USTHAD -->
+    <section id="tab-wa" class="tab-section">
+      <div class="card-3d">
+        <h3 style="margin-top:0; color:#14532d;">📲 ഖത്തീബ് ഉസ്താദിന് അയക്കാൻ</h3>
+        
+        <div style="margin-bottom:12px;">
+          <label class="field-label">ഖത്തീബ് ഉസ്താദിന്റെ വാട്സാപ്പ് നമ്പർ (ഓപ്ഷണൽ):</label>
+          <input type="text" id="usthadPhone" placeholder="ഉദാ: 919847000000 (നമ്പർ ഇല്ലെങ്കിലും അയക്കാം)" onchange="savePhone()" />
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <label class="field-label">നിങ്ങളുടെ പേര് / വീട്ടുപേര്:</label>
+          <input type="text" id="senderName" placeholder="നിങ്ങളുടെ പേര് എഴുതുക" onchange="saveSenderName()" />
+        </div>
+
+        <label class="field-label">അയക്കേണ്ട ദിക്റുകളും ഖത്മുകളും ടിക്ക് ചെയ്യുക:</label>
+        <div id="waSelectionList" style="margin-bottom:12px;"></div>
+
+        <div style="margin-bottom:14px;">
+          <label class="field-label">പ്രത്യേക ദുആ ആവശ്യങ്ങൾ / മരണപ്പെട്ടവരുടെ പേരുകൾ:</label>
+          <textarea id="duaNotes" rows="3" placeholder="ആരുടെ പേരിലാണോ ദുആ ചെയ്യേണ്ടത്, രോഗശമനം, മരണപ്പെട്ടവരുടെ പേരുകൾ എന്നിവ ഇവിടെ എഴുതുക..."></textarea>
+        </div>
+
+        <button class="btn-3d btn-wa" onclick="sendWhatsAppReport()">
+          📲 വാട്സാപ്പ് വഴി അയക്കുക
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // State Management with LocalStorage
+    let state = {
+      currentCount: 0,
+      currentDikr: "സ്വലാത്ത് (اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ)",
+      savedDikrs: [],
+      khathams: [],
+      usthadPhone: "",
+      senderName: ""
+    };
+
+    let autoTimer = null;
+    let activeSavedId = null;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem("kallar_jamaath_v3");
+        if (saved) {
+          state = { ...state, ...JSON.parse(saved) };
+        }
+      } catch (e) {
+        console.error("Storage error", e);
+      }
+      document.getElementById("usthadPhone").value = state.usthadPhone || "";
+      document.getElementById("senderName").value = state.senderName || "";
+      updateDisplay();
+      renderSavedList();
+      renderKhathamList();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("kallar_jamaath_v3", JSON.stringify(state));
+      } catch (e) {
+        console.error("Save error", e);
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.style.display = "none"; }, 2400);
+    }
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      btn.classList.add("active");
+
+      if (tabName === "saved") renderSavedList();
+      if (tabName === "khatham") renderKhathamList();
+      if (tabName === "wa") renderWhatsAppSelector();
+    }
+
+    function onDikrChange() {
+      const sel = document.getElementById("dikrSelect");
+      const customInp = document.getElementById("customDikrInput");
+      const arText = document.getElementById("arabicText");
+      const opt = sel.options[sel.selectedIndex];
+
+      if (sel.value === "custom") {
+        customInp.style.display = "block";
+        arText.textContent = "ذِكْرُ اللَّهِ";
+      } else {
+        customInp.style.display = "none";
+        state.currentDikr = sel.value;
+        arText.textContent = opt.getAttribute("data-ar") || "";
+      }
+      saveState();
+    }
+
+    function getActiveDikrName() {
+      const sel = document.getElementById("dikrSelect");
+      if (sel.value === "custom") {
+        const val = document.getElementById("customDikrInput").value.trim();
+        return val || "പ്രത്യേക ദിക്ർ";
+      }
+      return sel.value;
+    }
+
+    function playClickFeedback() {
+      if (navigator.vibrate) {
+        navigator.vibrate(25);
+      }
+      const btn = document.getElementById("tapBtn");
+      btn.classList.add("pressed");
+      setTimeout(() => btn.classList.remove("pressed"), 90);
+    }
+
+    function incrementCount(amount) {
+      state.currentCount += amount;
+      playClickFeedback();
+      updateDisplay();
+      saveState();
+    }
+
+    function addCustomAmount() {
+      const input = prompt("എത്ര എണ്ണം കൂട്ടിച്ചേർക്കണം? (ഉദാ: 500, 5000):");
+      if (input !== null) {
+        const num = parseInt(input.replace(/,/g, ""), 10);
+        if (!isNaN(num) && num > 0) {
+          incrementCount(num);
+          showToast(`${num.toLocaleString()} കൂട്ടിച്ചേർത്തു!`);
+        } else {
+          showToast("ശരിയായ സംഖ്യ നൽകുക");
+        }
+      }
+    }
+
+    function updateDisplay() {
+      document.getElementById("countDisplay").textContent = state.currentCount.toLocaleString();
+      const target = parseInt(document.getElementById("targetSelect").value, 10);
+      const badge = document.getElementById("targetBadge");
+      const wrap = document.getElementById("progressWrap");
+      const fill = document.getElementById("progressFill");
+
+      if (target > 0) {
+        badge.textContent = `ലക്ഷ്യം: ${target.toLocaleString()}`;
+        wrap.style.display = "block";
+        const pct = Math.min(100, (state.currentCount / target) * 100);
+        fill.style.width = pct + "%";
+      } else {
+        badge.textContent = "ആകെ എണ്ണം (പരിധിയില്ല)";
+        wrap.style.display = "none";
+      }
+    }
+
+    function resetCounter() {
+      if (state.currentCount === 0) return;
+      if (confirm("നിലവിലെ എണ്ണം പൂജ്യത്തിലേക്ക് (0) മാറ്റണോ?")) {
+        stopAutoMode();
+        state.currentCount = 0;
+        activeSavedId = null;
+        updateDisplay();
+        saveState();
+        showToast("കൗണ്ടർ റീസെറ്റ് ചെയ്തു");
+      }
+    }
+
+    function saveAndStartNew() {
+      if (state.currentCount === 0) {
+        showToast("സേവ് ചെയ്യാൻ എണ്ണം 0-ൽ കൂടുതലാകണം");
+        return;
+      }
+      stopAutoMode();
+      const dikrName = getActiveDikrName();
+      const note = prompt("ആരുടെ പേരിലാണ് / എന്തിനാണ് ചൊല്ലിയത്? (വേണമെങ്കിൽ മാത്രം എഴുതുക):", "");
+      if (note === null) return;
+
+      const dateStr = new Date().toLocaleDateString("ml-IN");
+
+      if (activeSavedId) {
+        const idx = state.savedDikrs.findIndex(item => item.id === activeSavedId);
+        if (idx !== -1) {
+          state.savedDikrs[idx].count = state.currentCount;
+          state.savedDikrs[idx].dikr = dikrName;
+          if (note.trim()) state.savedDikrs[idx].note = note.trim();
+          state.savedDikrs[idx].date = dateStr;
+        }
+        activeSavedId = null;
+      } else {
+        state.savedDikrs.unshift({
+          id: Date.now(),
+          dikr: dikrName,
+          count: state.currentCount,
+          note: note.trim(),
+          date: dateStr
+        });
+      }
+
+      state.currentCount = 0;
+      updateDisplay();
+      saveState();
+      renderSavedList();
+      showToast("സേവ് ചെയ്തു! പുതിയത് 0 മുതൽ തുടങ്ങാം");
+    }
+
+    // Auto Mode
+    function toggleAutoMode() {
+      if (autoTimer) {
+        stopAutoMode();
+      } else {
+        const speed = parseInt(document.getElementById("autoSpeed").value, 10);
+        autoTimer = setInterval(() => {
+          incrementCount(1);
+        }, speed);
+        const btn = document.getElementById("autoToggleBtn");
+        btn.textContent = "⏸ നിർത്തുക";
+        btn.classList.remove("btn-blue");
+        btn.classList.add("btn-rose");
+        showToast("ഓട്ടോ മോഡ് തുടങ്ങി");
+      }
+    }
+
+    function stopAutoMode() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+        const btn = document.getElementById("autoToggleBtn");
+        btn.textContent = "▶ തുടങ്ങുക";
+        btn.classList.remove("btn-rose");
+        btn.classList.add("btn-blue");
+      }
+    }
+
+    // Saved List Functions
+    function renderSavedList() {
+      const list = document.getElementById("savedDikrList");
+      if (!state.savedDikrs.length) {
+        list.innerHTML = `<p style="text-align:center; color:#64748b; padding:20px 0;">ഇതുവരെ ദിക്റുകൾ ഒന്നും സേവ് ചെയ്തിട്ടില്ല.</p>`;
+        return;
+      }
+
+      list.innerHTML = state.savedDikrs.map(item => `
+        <div class="item-card">
+          <div class="item-header">
             <div>
-                <label for="saveNoteInput" class="block text-xs font-bold text-slate-700 mb-1.5">
-                    ആരുടെ പേരിലാണ് / നിയ്യത്ത് (നിർബന്ധമില്ല):
-                </label>
-                <input type="text" id="saveNoteInput" placeholder="ഉദാ: മരണപ്പെട്ട ഉപ്പയുടെ പേരിൽ / കുടുംബത്തിന്റെ ആഫിയത്തിന്" class="w-full p-3 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600">
+              <div class="item-title">${escapeHtml(item.dikr)}</div>
+              <div class="item-meta">${item.note ? "👤 " + escapeHtml(item.note) + " • " : ""}${item.date}</div>
             </div>
-
-            <p id="saveModalDesc" class="text-xs text-slate-500 leading-relaxed">
-                ഇത് 'സേവ് ചെയ്തവ' ലിസ്റ്റിലേക്ക് മാറ്റുകയും, തുടർന്ന് പുതിയ എണ്ണം (0 മുതൽ) തുടങ്ങാൻ സൗകര്യമൊരുക്കുകയും ചെയ്യും.
-            </p>
-
-            <div class="grid grid-cols-2 gap-2.5 pt-2">
-                <button onclick="closeSaveModal()" class="py-3 px-4 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">
-                    റദ്ദാക്കുക
-                </button>
-                <button onclick="confirmSaveEntry()" class="py-3 px-4 rounded-xl bg-emerald-800 text-white font-bold text-sm shadow-md">
-                    സേവ് ചെയ്യുക
-                </button>
-            </div>
+            <div class="item-count-pill">${item.count.toLocaleString()}</div>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:10px;">
+            <button class="btn-3d btn-emerald" style="flex:1; padding:8px;" onclick="continueSavedDikr(${item.id})">▶ തുടർന്ന് ചൊല്ലുക</button>
+            <button class="btn-3d btn-wa" style="width:auto; padding:8px 12px;" onclick="sendSingleDikrWA(${item.id})">📲</button>
+            <button class="btn-3d btn-rose" style="width:auto; padding:8px 12px;" onclick="deleteSavedDikr(${item.id})">🗑️</button>
+          </div>
         </div>
-    </div>
+      `).join("");
+    }
 
-    <!-- ==================== CUSTOM CONFIRMATION DIALOG ==================== -->
-    <div id="confirmDialog" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-slate-100 space-y-4 text-center">
-            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-                </svg>
+    function continueSavedDikr(id) {
+      const item = state.savedDikrs.find(x => x.id === id);
+      if (!item) return;
+      state.currentCount = item.count;
+      activeSavedId = item.id;
+      updateDisplay();
+      const firstTab = document.querySelector(".tab-btn.t-dikr");
+      switchTab("dikr", firstTab);
+      showToast(`തുടർന്ന് ചൊല്ലുന്നു: ${item.count.toLocaleString()}`);
+    }
+
+    function deleteSavedDikr(id) {
+      if (confirm("ഈ സേവ് ചെയ്ത വിവരം ഡിലീറ്റ് ചെയ്യണോ?")) {
+        state.savedDikrs = state.savedDikrs.filter(x => x.id !== id);
+        saveState();
+        renderSavedList();
+      }
+    }
+
+    // Khathamul Quran Functions
+    function addKhatham() {
+      const inp = document.getElementById("deceasedNameInput");
+      const name = inp.value.trim();
+      if (!name) {
+        showToast("ദയവായി പേര് നൽകുക");
+        return;
+      }
+      state.khathams.unshift({
+        id: Date.now(),
+        name: name,
+        juz: [],
+        completedCount: 0
+      });
+      inp.value = "";
+      saveState();
+      renderKhathamList();
+      showToast("ഖത്മ് ഖുർആൻ ലിസ്റ്റിൽ ചേർത്തു");
+    }
+
+    function toggleJuz(khathamId, juzNum) {
+      const k = state.khathams.find(x => x.id === khathamId);
+      if (!k) return;
+      const idx = k.juz.indexOf(juzNum);
+      if (idx === -1) {
+        k.juz.push(juzNum);
+      } else {
+        k.juz.splice(idx, 1);
+      }
+      saveState();
+      renderKhathamList();
+    }
+
+    function completeKhathamCycle(khathamId) {
+      const k = state.khathams.find(x => x.id === khathamId);
+      if (!k) return;
+      k.completedCount = (k.completedCount || 0) + 1;
+      k.juz = [];
+      saveState();
+      renderKhathamList();
+      showToast(`അൽഹംദുലില്ലാഹ്! ${k.completedCount}-ാമത് ഖത്മ് പൂർത്തിയായി!`);
+    }
+
+    function deleteKhatham(id) {
+      if (confirm("ഈ ഖത്മ് വിവരം ഒഴിവാക്കണോ?")) {
+        state.khathams = state.khathams.filter(x => x.id !== id);
+        saveState();
+        renderKhathamList();
+      }
+    }
+
+    function renderKhathamList() {
+      const list = document.getElementById("khathamList");
+      if (!state.khathams.length) {
+        list.innerHTML = `<p style="text-align:center; color:#64748b; padding:20px 0;">മരണപ്പെട്ടവരുടെ പേരുകൾ മുകളിൽ ചേർത്ത് 30 ജുസ്ഉകൾ അടയാളപ്പെടുത്താം.</p>`;
+        return;
+      }
+
+      list.innerHTML = state.khathams.map(k => {
+        let juzButtons = "";
+        for (let i = 1; i <= 30; i++) {
+          const isDone = k.juz.includes(i);
+          juzButtons += `<button class="juz-btn ${isDone ? 'done' : ''}" onclick="toggleJuz(${k.id}, ${i})">${i}</button>`;
+        }
+        const isAll30 = k.juz.length === 30;
+
+        return `
+          <div class="item-card khatham-card">
+            <div class="item-header">
+              <div>
+                <div class="item-title">🕊️ ${escapeHtml(k.name)}</div>
+                <div class="item-meta">പൂർത്തിയായ ജുസ്അ്: ${k.juz.length}/30 • ആകെ ഖത്മ്: ${k.completedCount || 0}</div>
+              </div>
+              <button class="btn-3d btn-rose" style="padding:6px 10px; font-size:0.78rem;" onclick="deleteKhatham(${k.id})">🗑️</button>
             </div>
-            <h3 id="confirmTitle" class="text-lg font-extrabold text-slate-900">ഉറപ്പാണോ?</h3>
-            <p id="confirmMessage" class="text-sm text-slate-600">ഈ വിവരങ്ങൾ ഒഴിവാക്കണമോ?</p>
-            <div class="grid grid-cols-2 gap-2.5 pt-2">
-                <button onclick="closeConfirmDialog()" class="py-2.5 px-4 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">
-                    വേണ്ട
-                </button>
-                <button id="confirmActionBtn" class="py-2.5 px-4 rounded-xl bg-rose-600 text-white font-bold text-sm shadow">
-                    അതെ, ഉറപ്പാണ്
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== TOAST MESSAGE ==================== -->
-    <div id="toastMessage" class="fixed top-20 left-1/2 -translate-x-1/2 bg-emerald-950 text-amber-300 border border-amber-400/50 px-5 py-2.5 rounded-full shadow-xl text-xs sm:text-sm font-bold z-50 transition-all duration-300 opacity-0 pointer-events-none">
-        സേവ് ചെയ്തു!
-    </div>
-
-    <script>
-        /* ==========================================================================
-           STATE & LOCALSTORAGE MANAGEMENT
-           All user data is stored privately on their own device using localStorage.
-           ========================================================================== */
-        const STORAGE_KEYS = {
-            CURRENT_STATE: 'kmj_current_state_v2',
-            SAVED_LIST: 'kmj_saved_counters_v1',
-            KHATM_LIST: 'kmj_khatm_deceased_v1',
-            SOUND_ENABLED: 'kmj_sound_enabled_v1',
-            USTHAD_PHONE: 'kmj_usthad_phone_v1',
-            SENDER_NAME: 'kmj_sender_name_v1'
-        };
-
-        // Default application state (Unlimited counting enabled, default goal 1,00,000)
-        let appState = {
-            count: 0,
-            dikrName: 'സ്വലാത്ത് (اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ)',
-            selectValue: 'സ്വലാത്ത് (اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ)',
-            customName: '',
-            target: 100000,
-            targetSelectValue: '100000',
-            loadedSavedId: null,
-            dedicationNote: ''
-        };
-
-        let savedCounters = [];
-        let khatmRecords = [];
-        let soundEnabled = true;
-        let usthadPhone = '';
-        let senderName = '';
-
-        // Auto Mode variables
-        let autoInterval = null;
-        let isAutoRunning = false;
-        let saveAndResetMode = true;
-        let pendingConfirmAction = null;
-
-        // Predefined Adhkar & Swalath Collection
-        const ADHKAR_COLLECTION = [
-            {
-                id: 'swalat_ibrahimi',
-                title: 'സ്വലാത്ത് (ദുറൂദ്)',
-                counterName: 'സ്വലാത്ത് (اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ)',
-                arabic: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ',
-                meaning: 'അല്ലാഹുവേ, ഇബ്രാഹിം നബി(അ)ക്കും കുടുംബത്തിനും നീ അനുഗ്രഹം ചൊരിഞ്ഞതുപോലെ മുഹമ്മദ് നബി(സ)ക്കും കുടുംബത്തിനും നീ അനുഗ്രഹം ചൊരിയേണമേ.',
-                recommended: '1,00,000 / 100 തവണ'
-            },
-            {
-                id: 'mayyith_dua',
-                title: 'മരണപ്പെട്ടവർക്കുള്ള പ്രത്യേക പ്രാർത്ഥന (മയ്യിത്ത് ദുആ)',
-                counterName: 'റബ്ബിഗ്ഫിർ ലീ വലിവാലിദയ്യ വലിൽ മുഅ്മിനീൻ',
-                arabic: 'اللَّهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا، وَشَاهِدِنَا وَغَائِبِنَا، وَصَغِيرِنَا وَكَبِيرِنَا، وَذَكَرِنَا وَأُنْثَانَا. اللَّهُمَّ اغْفِرْ لَهُمْ وَارْحَمْهُمْ وَعَافِهِمْ وَاعْفُ عَنْهُمْ',
-                meaning: 'അല്ലാഹുവേ, ഞങ്ങളിൽ ജീവിച്ചിരിക്കുന്നവർക്കും മരണപ്പെട്ടവർക്കും നീ പൊറുത്തു കൊടുക്കേണമേ. മരണപ്പെട്ടവർക്ക് നീ കരുണ ചെയ്യുകയും അവരുടെ പാപങ്ങൾ പൊറുത്ത് സ്വർഗ്ഗം നൽകുകയും ചെയ്യേണമേ.',
-                recommended: 'ഓരോ നിസ്കാര ശേഷവും'
-            },
-            {
-                id: 'istighfar',
-                title: 'ഇസ്തിഗ്ഫാർ (പാപമോചന തേട്ടം)',
-                counterName: 'ഇസ്തിഗ്ഫാർ (أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ)',
-                arabic: 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْحَيَّ الْقَيُّومَ وَأَتُوبُ إِلَيْهِ',
-                meaning: 'എന്നെന്നും ജീവിച്ചിരിക്കുന്നവനും എല്ലാം നിയന്ത്രിക്കുന്നവനുമായ മഹാനായ അല്ലാഹുവിനോട് ഞാൻ പാപമോചനം തേടുകയും അവനിലേക്ക് പശ്ചാത്തപിച്ചു മടങ്ങുകയും ചെയ്യുന്നു.',
-                recommended: '1,000 / 100 തവണ'
-            },
-            {
-                id: 'tahlil',
-                title: 'തഹ്‌ലീൽ (ലാ ഇലാഹ ഇല്ലല്ലാഹ്)',
-                counterName: 'തഹ്‌ലീൽ (لَا إِلَٰهَ إِلَّا اللَّهُ)',
-                arabic: 'لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ',
-                meaning: 'അല്ലാഹുവല്ലാതെ ആരാധ്യനില്ല. അവൻ ഏകനാണ്, അവന് പങ്കുകാരില്ല. ആധിപത്യവും സ്തുതിയും അവനാണ്. അവൻ എല്ലാ കാര്യത്തിനും കഴിവുള്ളവനാണ്.',
-                recommended: '1,00,000 / 100 തവണ'
-            },
-            {
-                id: 'subhanallahi_wabihamdihi',
-                title: 'പാപങ്ങൾ പൊറുക്കപ്പെടാനുള്ള ദിക്ർ',
-                counterName: 'സുബ്ഹാനല്ലാഹി വബിഹംദിഹി',
-                arabic: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ',
-                meaning: 'അല്ലാഹുവിനെ സ്തുതിക്കുന്നതോടൊപ്പം അവന്റെ പരിശുദ്ധിയെ ഞാൻ വാഴ്ത്തുന്നു. മഹാനായ അല്ലാഹു എത്ര പരിശുദ്ധൻ!',
-                recommended: '100 തവണ'
-            },
-            {
-                id: 'tasbih_fatima',
-                title: 'തസ്ബീഹ്, തഹ്മീദ്, തക്ബീർ',
-                counterName: 'സുബ്ഹാനല്ലാഹ് (سُبْحَانَ اللَّهِ)',
-                arabic: 'سُبْحَانَ اللَّهِ (33) • الْحَمْدُ لِلَّهِ (33) • اللَّهُ أَكْبَرُ (34)',
-                meaning: 'അല്ലാഹു എത്ര പരിശുദ്ധൻ (33 തവണ), എല്ലാ സ്തുതിയും അല്ലാഹുവിനാകുന്നു (33 തവണ), അല്ലാഹു ഏറ്റവും വലിയവനാകുന്നു (34 തവണ).',
-                recommended: '33 / 33 / 34'
-            }
-        ];
-
-        /* ==========================================================================
-           INDIAN NUMBER FORMATTING HELPER (e.g., 1,00,000)
-           ========================================================================== */
-        function formatCount(num) {
-            return Number(num || 0).toLocaleString('en-IN');
-        }
-
-        /* ==========================================================================
-           INITIALIZATION
-           ========================================================================== */
-        window.onload = function() {
-            loadFromLocalStorage();
-            renderCounterUI();
-            renderSavedList();
-            renderKhatmList();
-            renderAdhkarList();
-            renderWhatsAppReportTab();
-            updateSoundIcons();
-        };
-
-        function loadFromLocalStorage() {
-            try {
-                // Migrate v1 state if v2 doesn't exist yet
-                const savedState = localStorage.getItem(STORAGE_KEYS.CURRENT_STATE) || localStorage.getItem('kmj_current_state_v1');
-                if (savedState) {
-                    appState = { ...appState, ...JSON.parse(savedState) };
-                }
-
-                const savedListRaw = localStorage.getItem(STORAGE_KEYS.SAVED_LIST);
-                if (savedListRaw) {
-                    savedCounters = JSON.parse(savedListRaw);
-                }
-
-                const khatmListRaw = localStorage.getItem(STORAGE_KEYS.KHATM_LIST);
-                if (khatmListRaw) {
-                    khatmRecords = JSON.parse(khatmListRaw);
-                }
-
-                const soundRaw = localStorage.getItem(STORAGE_KEYS.SOUND_ENABLED);
-                if (soundRaw !== null) {
-                    soundEnabled = JSON.parse(soundRaw);
-                }
-
-                usthadPhone = localStorage.getItem(STORAGE_KEYS.USTHAD_PHONE) || '';
-                senderName = localStorage.getItem(STORAGE_KEYS.SENDER_NAME) || '';
-            } catch (e) {
-                console.error('Storage load error:', e);
-            }
-        }
-
-        function saveStateToStorage() {
-            try {
-                localStorage.setItem(STORAGE_KEYS.CURRENT_STATE, JSON.stringify(appState));
-            } catch (e) {
-                console.error('Save state error:', e);
-            }
-        }
-
-        function saveListToStorage() {
-            try {
-                localStorage.setItem(STORAGE_KEYS.SAVED_LIST, JSON.stringify(savedCounters));
-                updateSavedBadges();
-            } catch (e) {
-                console.error('Save list error:', e);
-            }
-        }
-
-        function saveKhatmToStorage() {
-            try {
-                localStorage.setItem(STORAGE_KEYS.KHATM_LIST, JSON.stringify(khatmRecords));
-            } catch (e) {
-                console.error('Save khatm error:', e);
-            }
-        }
-
-        /* ==========================================================================
-           SOUND & HAPTIC FEEDBACK (Web Audio API - No external files needed)
-           ========================================================================== */
-        let audioCtx = null;
-
-        function playClickSound(isMilestone = false) {
-            if (!soundEnabled) return;
-            try {
-                if (!audioCtx) {
-                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                }
-                if (audioCtx.state === 'suspended') {
-                    audioCtx.resume();
-                }
-
-                const oscillator = audioCtx.createOscillator();
-                const gainNode = audioCtx.createGain();
-
-                oscillator.type = isMilestone ? 'triangle' : 'sine';
-                oscillator.frequency.setValueAtTime(isMilestone ? 880 : 520, audioCtx.currentTime);
-                oscillator.frequency.exponentialRampToValueAtTime(isMilestone ? 1100 : 280, audioCtx.currentTime + 0.06);
-
-                gainNode.gain.setValueAtTime(isMilestone ? 0.18 : 0.1, audioCtx.currentTime);
-                gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.07);
-
-                oscillator.connect(gainNode);
-                gainNode.connect(audioCtx.destination);
-
-                oscillator.start();
-                oscillator.stop(audioCtx.currentTime + 0.07);
-            } catch (e) {
-                // Ignore audio errors on restricted devices
-            }
-        }
-
-        function toggleSound() {
-            soundEnabled = !soundEnabled;
-            localStorage.setItem(STORAGE_KEYS.SOUND_ENABLED, JSON.stringify(soundEnabled));
-            updateSoundIcons();
-            showToast(soundEnabled ? 'ശബ്ദം ഓൺ ആക്കി' : 'ശബ്ദം ഓഫ് ആക്കി');
-        }
-
-        function updateSoundIcons() {
-            const onIcon = document.getElementById('soundOnIcon');
-            const offIcon = document.getElementById('soundOffIcon');
-            if (soundEnabled) {
-                onIcon.classList.remove('hidden');
-                offIcon.classList.add('hidden');
-            } else {
-                onIcon.classList.add('hidden');
-                offIcon.classList.remove('hidden');
-            }
-        }
-
-        /* ==========================================================================
-           TAB NAVIGATION
-           ========================================================================== */
-        function switchTab(tabId) {
-            const tabs = ['counter', 'saved', 'khatm', 'whatsapp', 'adhkar'];
-            tabs.forEach(t => {
-                const section = document.getElementById(`tab-${t}`);
-                const navBtn = document.getElementById(`nav-${t}`);
-                if (t === tabId) {
-                    section.classList.remove('hidden');
-                    navBtn.classList.add('text-emerald-800', 'border-emerald-700', 'bg-emerald-50/70', 'font-bold');
-                    navBtn.classList.remove('text-slate-500', 'border-transparent', 'font-medium');
-                } else {
-                    section.classList.add('hidden');
-                    navBtn.classList.remove('text-emerald-800', 'border-emerald-700', 'bg-emerald-50/70', 'font-bold');
-                    navBtn.classList.add('text-slate-500', 'border-transparent', 'font-medium');
-                }
-            });
-
-            if (tabId === 'saved') renderSavedList();
-            if (tabId === 'khatm') renderKhatmList();
-            if (tabId === 'whatsapp') renderWhatsAppReportTab();
-        }
-
-        /* ==========================================================================
-           COUNTER LOGIC & UI (Supports 1,00,000+ seamlessly)
-           ========================================================================== */
-        function renderCounterUI() {
-            const selectEl = document.getElementById('dikrSelect');
-            const customBox = document.getElementById('customDikrBox');
-            const customInput = document.getElementById('customDikrInput');
-            const intentionInput = document.getElementById('activeIntentionInput');
-
-            // Check if selectValue matches an option
-            const optionExists = Array.from(selectEl.options).some(opt => opt.value === appState.selectValue);
-            if (optionExists) {
-                selectEl.value = appState.selectValue;
-            } else {
-                selectEl.value = 'custom';
-                appState.selectValue = 'custom';
-                appState.customName = appState.dikrName;
-            }
-
-            if (appState.selectValue === 'custom') {
-                customBox.classList.remove('hidden');
-                customInput.value = appState.customName || '';
-            } else {
-                customBox.classList.add('hidden');
-            }
-
-            intentionInput.value = appState.dedicationNote || '';
-
-            // Target selector sync
-            const targetSelect = document.getElementById('targetSelect');
-            const customTargetBox = document.getElementById('customTargetBox');
-            const customTargetInput = document.getElementById('customTargetInput');
-
-            targetSelect.value = appState.targetSelectValue || '100000';
-            if (appState.targetSelectValue === 'custom') {
-                customTargetBox.classList.remove('hidden');
-                customTargetInput.value = appState.target || '';
-            } else {
-                customTargetBox.classList.add('hidden');
-            }
-
-            // Loaded saved session indicators
-            const badge = document.getElementById('activeSessionBadge');
-            const dedBanner = document.getElementById('currentDedicationBanner');
-            const dedText = document.getElementById('currentDedicationText');
-
-            if (appState.loadedSavedId) {
-                badge.classList.remove('hidden');
-                dedBanner.classList.remove('hidden');
-                dedText.textContent = `${appState.dikrName}${appState.dedicationNote ? ' (' + appState.dedicationNote + ')' : ''}`;
-            } else {
-                badge.classList.add('hidden');
-                dedBanner.classList.add('hidden');
-            }
-
-            updateCounterNumbers();
-            updateSavedBadges();
-        }
-
-        function updateCounterNumbers() {
-            const display = document.getElementById('counterDisplay');
-            const progressSection = document.getElementById('targetProgressSection');
-            const progressBar = document.getElementById('targetProgressBar');
-            const cycleText = document.getElementById('cycleCountText');
-            const milestoneText = document.getElementById('milestoneCountText');
-
-            const formatted = formatCount(appState.count);
-            display.textContent = formatted;
-
-            // Responsive font sizing for large numbers (1,00,000 and 10,00,000+)
-            const len = formatted.length;
-            display.classList.remove('text-6xl', 'sm:text-7xl', 'text-5xl', 'sm:text-6xl', 'text-4xl', 'sm:text-5xl');
-            if (len <= 6) {
-                display.classList.add('text-5xl', 'sm:text-6xl');
-            } else if (len <= 9) {
-                display.classList.add('text-4xl', 'sm:text-5xl');
-            } else {
-                display.classList.add('text-3xl', 'sm:text-4xl');
-            }
-
-            if (!appState.target || appState.target <= 0) {
-                // Unlimited mode
-                progressSection.classList.add('opacity-60');
-                progressBar.style.width = '100%';
-                cycleText.textContent = 'പരിധിയില്ലാതെ തുടരാം';
-                milestoneText.textContent = 'അൺലിമിറ്റഡ് മോഡ്';
-            } else {
-                progressSection.classList.remove('opacity-60');
-                const remainder = appState.count % appState.target;
-                const completedCycles = Math.floor(appState.count / appState.target);
-                const percentage = (appState.count > 0 && remainder === 0) ? 100 : (remainder / appState.target) * 100;
-
-                progressBar.style.width = `${percentage}%`;
-                cycleText.textContent = `${formatCount(appState.count)} / ${formatCount(appState.target)}`;
-                milestoneText.textContent = `${formatCount(completedCycles)} ലക്ഷ്യം പൂർത്തിയായി`;
-            }
-        }
-
-        function incrementCounter(event) {
-            appState.count += 1;
-            const hasTarget = appState.target && appState.target > 0;
-            const isMilestone = hasTarget && (appState.count % appState.target === 0);
-
-            // Haptic vibration on mobile (25ms standard, celebratory pulse on target)
-            if (navigator.vibrate) {
-                navigator.vibrate(isMilestone ? [50, 40, 80] : 25);
-            }
-
-            playClickSound(isMilestone);
-            triggerButtonRipple(event);
-            updateCounterNumbers();
-            saveStateToStorage();
-
-            if (isMilestone) {
-                showToast(`മാശാ അല്ലാഹ്! ${formatCount(appState.count)} പൂർത്തിയായി! തുടർന്നും ചൊല്ലാം`);
-            }
-
-            syncLiveSavedEntry();
-        }
-
-        function syncLiveSavedEntry() {
-            if (appState.loadedSavedId) {
-                const idx = savedCounters.findIndex(item => item.id === appState.loadedSavedId);
-                if (idx !== -1) {
-                    savedCounters[idx].count = appState.count;
-                    savedCounters[idx].note = appState.dedicationNote;
-                    savedCounters[idx].dikrName = appState.dikrName;
-                    savedCounters[idx].updatedAt = new Date().toISOString();
-                    saveListToStorage();
-                }
-            }
-        }
-
-        function triggerButtonRipple(event) {
-            const btn = document.getElementById('mainTapBtn');
-            const circle = document.createElement('span');
-            const diameter = Math.max(btn.clientWidth, btn.clientHeight);
-            const radius = diameter / 2;
-
-            circle.style.width = circle.style.height = `${diameter}px`;
-            if (event && event.clientX) {
-                const rect = btn.getBoundingClientRect();
-                circle.style.left = `${event.clientX - rect.left - radius}px`;
-                circle.style.top = `${event.clientY - rect.top - radius}px`;
-            } else {
-                circle.style.left = `0px`;
-                circle.style.top = `0px`;
-            }
-            circle.classList.add('ripple-circle');
-
-            const existingRipple = btn.querySelector('.ripple-circle');
-            if (existingRipple) existingRipple.remove();
-            btn.appendChild(circle);
-
-            // Brief visual press scale when triggered by Auto Mode
-            if (!event) {
-                btn.classList.add('pressed');
-                setTimeout(() => btn.classList.remove('pressed'), 120);
-            }
-        }
-
-        function handleDikrChange() {
-            const selectEl = document.getElementById('dikrSelect');
-            const val = selectEl.value;
-            appState.selectValue = val;
-
-            if (val === 'custom') {
-                document.getElementById('customDikrBox').classList.remove('hidden');
-                appState.dikrName = appState.customName || 'പ്രത്യേക ദിക്ർ';
-                document.getElementById('customDikrInput').focus();
-            } else {
-                document.getElementById('customDikrBox').classList.add('hidden');
-                appState.dikrName = val;
-            }
-            saveStateToStorage();
-        }
-
-        function updateCustomDikrName() {
-            const val = document.getElementById('customDikrInput').value.trim();
-            appState.customName = val;
-            appState.dikrName = val || 'പ്രത്യേക ദിക്ർ';
-            saveStateToStorage();
-            syncLiveSavedEntry();
-        }
-
-        function updateActiveIntention() {
-            appState.dedicationNote = document.getElementById('activeIntentionInput').value.trim();
-            saveStateToStorage();
-            syncLiveSavedEntry();
-        }
-
-        function handleTargetSelectChange() {
-            const val = document.getElementById('targetSelect').value;
-            appState.targetSelectValue = val;
-            const customBox = document.getElementById('customTargetBox');
-
-            if (val === 'custom') {
-                customBox.classList.remove('hidden');
-                const customVal = parseInt(document.getElementById('customTargetInput').value, 10);
-                appState.target = customVal > 0 ? customVal : 1000;
-                document.getElementById('customTargetInput').focus();
-            } else {
-                customBox.classList.add('hidden');
-                appState.target = parseInt(val, 10);
-            }
-            updateCounterNumbers();
-            saveStateToStorage();
-        }
-
-        function updateCustomTarget() {
-            const val = parseInt(document.getElementById('customTargetInput').value, 10);
-            appState.target = val > 0 ? val : 0;
-            updateCounterNumbers();
-            saveStateToStorage();
-        }
-
-        /* ==========================================================================
-           MANUAL BULK ADD (+ എണ്ണം ചേർക്കുക)
-           ========================================================================== */
-        function addBulkCount(amount) {
-            const addNum = parseInt(amount, 10);
-            if (!addNum || addNum <= 0) return;
-
-            appState.count += addNum;
-            if (navigator.vibrate) navigator.vibrate(35);
-            playClickSound(true);
-            updateCounterNumbers();
-            saveStateToStorage();
-            syncLiveSavedEntry();
-            showToast(`+${formatCount(addNum)} എണ്ണം കൂട്ടിച്ചേർത്തു`);
-        }
-
-        function openBulkAddModal() {
-            document.getElementById('bulkAddInput').value = '';
-            document.getElementById('bulkAddModal').classList.remove('hidden');
-            setTimeout(() => document.getElementById('bulkAddInput').focus(), 100);
-        }
-
-        function closeBulkAddModal() {
-            document.getElementById('bulkAddModal').classList.add('hidden');
-        }
-
-        function confirmBulkAdd() {
-            const val = parseInt(document.getElementById('bulkAddInput').value, 10);
-            if (!val || val <= 0) {
-                showToast('ശരിയായ സംഖ്യ നൽകുക');
-                return;
-            }
-            addBulkCount(val);
-            closeBulkAddModal();
-        }
-
-        function clearLoadedSession() {
-            appState.loadedSavedId = null;
-            appState.dedicationNote = '';
-            appState.count = 0;
-            saveStateToStorage();
-            renderCounterUI();
-            showToast('പുതിയ സെഷനിലേക്ക് മാറ്റി');
-        }
-
-        /* ==========================================================================
-           AUTO MODE (ഓട്ടോ മോഡ്)
-           ========================================================================== */
-        function toggleAutoMode() {
-            if (isAutoRunning) {
-                stopAutoMode();
-            } else {
-                startAutoMode();
-            }
-        }
-
-        function startAutoMode() {
-            const speed = parseInt(document.getElementById('autoSpeedSelect').value, 10);
-            isAutoRunning = true;
-
-            const btn = document.getElementById('autoToggleBtn');
-            const btnText = document.getElementById('autoBtnText');
-            const btnIcon = document.getElementById('autoBtnIcon');
-            const dot = document.getElementById('autoStatusDot');
-            const mainBtn = document.getElementById('mainTapBtn');
-
-            btn.classList.remove('bg-amber-500', 'hover:bg-amber-600', 'text-emerald-950');
-            btn.classList.add('bg-rose-600', 'hover:bg-rose-700', 'text-white');
-            btnText.textContent = 'നിർത്തുക';
-            btnIcon.textContent = '⏸';
-            dot.classList.remove('bg-emerald-500');
-            dot.classList.add('bg-amber-500', 'animate-ping');
-            mainBtn.classList.add('auto-active-ring');
-
-            autoInterval = setInterval(() => {
-                incrementCounter(null);
-            }, speed);
-
-            showToast('ഓട്ടോ മോഡ് തുടങ്ങി');
-        }
-
-        function stopAutoMode() {
-            isAutoRunning = false;
-            if (autoInterval) {
-                clearInterval(autoInterval);
-                autoInterval = null;
-            }
-
-            const btn = document.getElementById('autoToggleBtn');
-            const btnText = document.getElementById('autoBtnText');
-            const btnIcon = document.getElementById('autoBtnIcon');
-            const dot = document.getElementById('autoStatusDot');
-            const mainBtn = document.getElementById('mainTapBtn');
-
-            btn.classList.add('bg-amber-500', 'hover:bg-amber-600', 'text-emerald-950');
-            btn.classList.remove('bg-rose-600', 'hover:bg-rose-700', 'text-white');
-            btnText.textContent = 'തുടങ്ങുക';
-            btnIcon.textContent = '▶';
-            dot.classList.add('bg-emerald-500');
-            dot.classList.remove('bg-amber-500', 'animate-ping');
-            mainBtn.classList.remove('auto-active-ring');
-        }
-
-        function updateAutoSpeed() {
-            if (isAutoRunning) {
-                stopAutoMode();
-                startAutoMode();
-            }
-        }
-
-        /* ==========================================================================
-           SAVE SEPARATE & RESET COUNTER
-           ========================================================================== */
-        function openSaveModal(resetAfterSave) {
-            if (appState.count === 0) {
-                showToast('ആദ്യം കുറഞ്ഞത് 1 എണ്ണമെങ്കിലും ചൊല്ലുക');
-                return;
-            }
-
-            if (isAutoRunning) stopAutoMode();
-
-            saveAndResetMode = resetAfterSave;
-            document.getElementById('saveModalTitle').textContent = resetAfterSave 
-                ? 'സേവ് ചെയ്ത് പുതിയത് തുടങ്ങുക' 
-                : 'നിലവിലെ എണ്ണം സേവ് ചെയ്യുക';
-
-            document.getElementById('saveModalDesc').textContent = resetAfterSave
-                ? 'ഈ എണ്ണം "സേവ് ചെയ്തവ" ലിസ്റ്റിൽ സൂക്ഷിക്കുകയും, കൗണ്ടർ പൂജ്യമാക്കി (0) പുതിയത് തുടങ്ങാൻ സൗകര്യമൊരുക്കുകയും ചെയ്യും.'
-                : 'ഈ എണ്ണം "സേവ് ചെയ്തവ" ലിസ്റ്റിലേക്ക് സേവ് ചെയ്യും. കൗണ്ടറിലെ എണ്ണം മാറാതെ തുടരാം.';
-
-            document.getElementById('modalDikrName').textContent = appState.dikrName;
-            document.getElementById('modalDikrCount').textContent = formatCount(appState.count);
-            document.getElementById('saveNoteInput').value = appState.dedicationNote || '';
-
-            document.getElementById('saveModal').classList.remove('hidden');
-        }
-
-        function closeSaveModal() {
-            document.getElementById('saveModal').classList.add('hidden');
-        }
-
-        function confirmSaveEntry() {
-            const note = document.getElementById('saveNoteInput').value.trim();
-            const now = new Date().toISOString();
-
-            if (appState.loadedSavedId) {
-                // Update existing saved item
-                const idx = savedCounters.findIndex(item => item.id === appState.loadedSavedId);
-                if (idx !== -1) {
-                    savedCounters[idx].dikrName = appState.dikrName;
-                    savedCounters[idx].count = appState.count;
-                    savedCounters[idx].note = note;
-                    savedCounters[idx].updatedAt = now;
-                }
-            } else {
-                // Create a brand new separate saved entry
-                const newEntry = {
-                    id: 'dikr_' + Date.now(),
-                    dikrName: appState.dikrName,
-                    selectValue: appState.selectValue,
-                    customName: appState.customName,
-                    count: appState.count,
-                    note: note,
-                    createdAt: now,
-                    updatedAt: now
-                };
-                savedCounters.unshift(newEntry);
-            }
-
-            saveListToStorage();
-
-            if (saveAndResetMode) {
-                appState.count = 0;
-                appState.loadedSavedId = null;
-                appState.dedicationNote = '';
-                showToast('സേവ് ചെയ്തു! ഇനി പുതിയത് ചൊല്ലി തുടങ്ങാം');
-            } else {
-                appState.dedicationNote = note;
-                showToast('വിജയകരമായി സേവ് ചെയ്തു!');
-            }
-
-            saveStateToStorage();
-            renderCounterUI();
-            renderSavedList();
-            closeSaveModal();
-        }
-
-        function confirmResetCounter() {
-            if (appState.count === 0) {
-                showToast('കൗണ്ടർ നിലവിൽ പൂജ്യമാണ്');
-                return;
-            }
-            if (isAutoRunning) stopAutoMode();
-
-            openConfirmDialog(
-                'കൗണ്ടർ റീസെറ്റ് ചെയ്യണമോ?',
-                `നിലവിലെ ${formatCount(appState.count)} എണ്ണം പൂജ്യത്തിലേക്ക് (0) മാറ്റണോ? സേവ് ചെയ്തിട്ടില്ലെങ്കിൽ ഈ എണ്ണം നഷ്ടപ്പെടും.`,
-                () => {
-                    appState.count = 0;
-                    appState.loadedSavedId = null;
-                    appState.dedicationNote = '';
-                    saveStateToStorage();
-                    renderCounterUI();
-                    showToast('കൗണ്ടർ റീസെറ്റ് ചെയ്തു');
-                }
-            );
-        }
-
-        /* ==========================================================================
-           SAVED LIST MANAGEMENT (സേവ് ചെയ്തവ)
-           ========================================================================== */
-        function updateSavedBadges() {
-            const badge = document.getElementById('navSavedBadge');
-            if (savedCounters.length > 0) {
-                badge.textContent = savedCounters.length;
-                badge.classList.remove('hidden');
-            } else {
-                badge.classList.add('hidden');
-            }
-        }
-
-        function renderSavedList() {
-            const container = document.getElementById('savedListContainer');
-            const totalDisplay = document.getElementById('totalSavedCountDisplay');
-            const entriesBadge = document.getElementById('savedEntriesCountBadge');
-
-            const totalSum = savedCounters.reduce((acc, item) => acc + (item.count || 0), 0);
-            totalDisplay.textContent = formatCount(totalSum);
-            entriesBadge.textContent = `${savedCounters.length} എൻട്രികൾ`;
-
-            if (savedCounters.length === 0) {
-                container.innerHTML = `
-                    <div class="bg-white rounded-2xl p-8 text-center border border-emerald-100 space-y-2">
-                        <div class="w-14 h-14 bg-emerald-50 text-emerald-700 rounded-full flex items-center justify-center mx-auto">
-                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
-                            </svg>
-                        </div>
-                        <h4 class="text-base font-bold text-slate-800">ഇതുവരെ ഒന്നും സേവ് ചെയ്തിട്ടില്ല</h4>
-                        <p class="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed">
-                            ദിക്ർ കൗണ്ടറിൽ ചൊല്ലിയ ശേഷം "സേവ് ചെയ്ത് പുതിയത് തുടങ്ങുക" അമർത്തിയാൽ ഇവിടെ കാണാം.
-                        </p>
-                    </div>
-                `;
-                return;
-            }
-
-            container.innerHTML = savedCounters.map(item => {
-                const dateObj = new Date(item.updatedAt || item.createdAt);
-                const formattedDate = dateObj.toLocaleDateString('ml-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-                const isCurrentlyActive = appState.loadedSavedId === item.id;
-
-                return `
-                    <div class="bg-white rounded-2xl p-4 shadow-sm border ${isCurrentlyActive ? 'border-amber-400 ring-2 ring-amber-200' : 'border-emerald-100'} space-y-3">
-                        <div class="flex justify-between items-start gap-2">
-                            <div class="space-y-1">
-                                <h4 class="text-sm sm:text-base font-extrabold text-emerald-950 leading-snug">${escapeHTML(item.dikrName)}</h4>
-                                ${item.note ? `<span class="inline-block bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-0.5 rounded-lg">📌 ${escapeHTML(item.note)}</span>` : ''}
-                                <p class="text-[11px] text-slate-400">തീയതി: ${formattedDate}</p>
-                            </div>
-                            <div class="text-right shrink-0 bg-emerald-50 px-3 py-2 rounded-xl border border-emerald-200">
-                                <span class="block text-[10px] text-emerald-700 font-bold">എണ്ണം</span>
-                                <span class="text-lg sm:text-xl font-extrabold text-emerald-900 tabular-nums">${formatCount(item.count)}</span>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center justify-between pt-2 border-t border-slate-100 gap-2">
-                            <button onclick="continueSavedCounter('${item.id}')" class="flex-1 bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold py-2.5 px-2.5 rounded-xl flex items-center justify-center space-x-1 transition active:scale-95">
-                                <span>▶ തുടർന്ന് ചൊല്ലുക</span>
-                            </button>
-                            <button onclick="shareSingleSavedToWhatsApp('${item.id}')" class="flex-1 bg-[#128C7E] hover:bg-[#075E54] text-white text-xs font-bold py-2.5 px-2.5 rounded-xl flex items-center justify-center space-x-1 transition active:scale-95">
-                                <span>വാട്സാപ്പിൽ അയക്കുക</span>
-                            </button>
-                            <button onclick="deleteSavedEntry('${item.id}')" title="ഒഴിവാക്കുക" class="p-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition active:scale-95 shrink-0">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function continueSavedCounter(id) {
-            const item = savedCounters.find(x => x.id === id);
-            if (!item) return;
-
-            if (isAutoRunning) stopAutoMode();
-
-            appState.count = item.count;
-            appState.dikrName = item.dikrName;
-            appState.selectValue = item.selectValue || item.dikrName;
-            appState.customName = item.customName || '';
-            appState.loadedSavedId = item.id;
-            appState.dedicationNote = item.note || '';
-
-            saveStateToStorage();
-            renderCounterUI();
-            switchTab('counter');
-            showToast(`"${item.dikrName}" തുടർന്ന് ചൊല്ലാം`);
-        }
-
-        function deleteSavedEntry(id) {
-            openConfirmDialog(
-                'ഈ എൻട്രി ഒഴിവാക്കണമോ?',
-                'സേവ് ചെയ്ത ഈ കണക്ക് സ്ഥിരമായി നീക്കം ചെയ്യണോ?',
-                () => {
-                    savedCounters = savedCounters.filter(x => x.id !== id);
-                    if (appState.loadedSavedId === id) {
-                        appState.loadedSavedId = null;
-                        appState.dedicationNote = '';
-                        saveStateToStorage();
-                        renderCounterUI();
-                    }
-                    saveListToStorage();
-                    renderSavedList();
-                    showToast('നീക്കം ചെയ്തു');
-                }
-            );
-        }
-
-        /* ==========================================================================
-           KHATMUL QURAN FOR DECEASED (മരണപ്പെട്ടവർക്കായുള്ള ഖത്മ് ഖുർആൻ)
-           ========================================================================== */
-        function addDeceasedPerson() {
-            const nameInput = document.getElementById('deceasedNameInput');
-            const relInput = document.getElementById('deceasedRelationInput');
-            const name = nameInput.value.trim();
-            const relation = relInput.value.trim();
-
-            if (!name) {
-                showToast('ദയവായി മരണപ്പെട്ട വ്യക്തിയുടെ പേര് എഴുതുക');
-                nameInput.focus();
-                return;
-            }
-
-            const newPerson = {
-                id: 'khatm_' + Date.now(),
-                name: name,
-                relation: relation,
-                completedJuz: [], // Array of integers 1..30
-                completedKhatmsCount: 0,
-                createdAt: new Date().toISOString()
-            };
-
-            khatmRecords.unshift(newPerson);
-            saveKhatmToStorage();
-            nameInput.value = '';
-            relInput.value = '';
-            renderKhatmList();
-            showToast(`${name} - ഖത്മ് ലിസ്റ്റിൽ ചേർത്തു`);
-        }
-
-        function toggleJuz(personId, juzNumber) {
-            const person = khatmRecords.find(p => p.id === personId);
-            if (!person) return;
-
-            const idx = person.completedJuz.indexOf(juzNumber);
-            if (idx === -1) {
-                person.completedJuz.push(juzNumber);
-                playClickSound(person.completedJuz.length === 30);
-            } else {
-                person.completedJuz.splice(idx, 1);
-            }
-
-            saveKhatmToStorage();
-            renderKhatmList();
-
-            if (person.completedJuz.length === 30) {
-                showToast(`മാശാ അല്ലാഹ്! ${person.name} - 30 ജുസ്അ് പൂർത്തിയായി!`);
-            }
-        }
-
-        function completeAndStartNextKhatm(personId) {
-            const person = khatmRecords.find(p => p.id === personId);
-            if (!person) return;
-
-            openConfirmDialog(
-                'അടുത്ത ഖത്മ് തുടങ്ങണമോ?',
-                `${person.name} എന്നവരുടെ പേരിൽ ഒരു ഖത്മ് പൂർത്തിയായതായി രേഖപ്പെടുത്തി, അടുത്ത ഖത്മിലേക്ക് (0/30) മാറ്റണോ?`,
-                () => {
-                    person.completedKhatmsCount = (person.completedKhatmsCount || 0) + 1;
-                    person.completedJuz = [];
-                    saveKhatmToStorage();
-                    renderKhatmList();
-                    showToast('പുതിയ ഖത്മ് തുടങ്ങി!');
-                }
-            );
-        }
-
-        function deleteDeceasedPerson(personId) {
-            openConfirmDialog(
-                'പേര് ഒഴിവാക്കണമോ?',
-                'ഈ വ്യക്തിയുടെ ഖത്മ് വിവരങ്ങൾ നീക്കം ചെയ്യണമോ?',
-                () => {
-                    khatmRecords = khatmRecords.filter(p => p.id !== personId);
-                    saveKhatmToStorage();
-                    renderKhatmList();
-                    showToast('നീക്കം ചെയ്തു');
-                }
-            );
-        }
-
-        function renderKhatmList() {
-            const container = document.getElementById('khatmListContainer');
-
-            if (khatmRecords.length === 0) {
-                container.innerHTML = `
-                    <div class="bg-white rounded-2xl p-8 text-center border border-emerald-100 space-y-2">
-                        <p class="text-base font-bold text-slate-800">മരണപ്പെട്ടവരുടെ പേരുകൾ ചേർത്തിട്ടില്ല</p>
-                        <p class="text-xs text-slate-500 leading-relaxed">
-                            മുകളിലെ ബോക്സിൽ മരണപ്പെട്ട ഉമ്മ, ഉപ്പ, ബന്ധുക്കൾ എന്നിവരുടെ പേര് ചേർത്ത് ഓരോ ജുസ്അ് ഓതി തീരുന്നത് അടയാളപ്പെടുത്താം.
-                        </p>
-                    </div>
-                `;
-                return;
-            }
-
-            container.innerHTML = khatmRecords.map(person => {
-                const doneCount = person.completedJuz.length;
-                const percent = Math.round((doneCount / 30) * 100);
-
-                let juzGridHTML = '';
-                for (let j = 1; j <= 30; j++) {
-                    const isDone = person.completedJuz.includes(j);
-                    juzGridHTML += `
-                        <button onclick="toggleJuz('${person.id}', ${j})" 
-                            class="h-10 rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center border active:scale-90
-                            ${isDone 
-                                ? 'bg-emerald-700 text-amber-300 border-emerald-800 shadow-xs' 
-                                : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-emerald-50'}">
-                            ${j}
-                        </button>
-                    `;
-                }
-
-                return `
-                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-100 islamic-card-border space-y-3">
-                        <div class="flex justify-between items-start gap-2">
-                            <div>
-                                <div class="flex items-center flex-wrap gap-1.5">
-                                    <h3 class="text-base sm:text-lg font-extrabold text-emerald-950">${escapeHTML(person.name)}</h3>
-                                    ${person.completedKhatmsCount > 0 
-                                        ? `<span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2 py-0.5 rounded-full border border-amber-300">★ ${person.completedKhatmsCount} ഖത്മ് പൂർത്തിയായി</span>` 
-                                        : ''}
-                                </div>
-                                ${person.relation ? `<p class="text-xs text-slate-500 font-semibold">${escapeHTML(person.relation)}</p>` : ''}
-                                <p class="text-xs text-emerald-700 font-bold mt-0.5">
-                                    പൂർത്തിയായത്: ${doneCount} / 30 ജുസ്അ് (${percent}%)
-                                </p>
-                            </div>
-                            <button onclick="deleteDeceasedPerson('${person.id}')" title="ഒഴിവാക്കുക" class="text-slate-400 hover:text-rose-600 p-1.5 shrink-0">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-                                </svg>
-                            </button>
-                        </div>
-
-                        <!-- Progress bar -->
-                        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-                            <div class="bg-emerald-600 h-full transition-all duration-300" style="width: ${percent}%"></div>
-                        </div>
-
-                        <!-- 30 Juz Interactive Grid -->
-                        <div>
-                            <p class="text-[11px] text-slate-500 mb-2 font-medium">ഓതി തീർന്ന ജുസ്അ് നമ്പറിൽ തൊടുക (1 - 30):</p>
-                            <div class="grid grid-cols-6 gap-1.5">
-                                ${juzGridHTML}
-                            </div>
-                        </div>
-
-                        ${doneCount === 30 ? `
-                            <button onclick="completeAndStartNextKhatm('${person.id}')" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-emerald-950 font-extrabold text-sm shadow transition">
-                                ✓ ഖത്മ് പൂർത്തിയായി! അടുത്ത ഖത്മ് തുടങ്ങുക
-                            </button>
-                        ` : ''}
-
-                        <!-- Direct WhatsApp Share for this Person's Khatham -->
-                        <button onclick="shareSingleKhatmToWhatsApp('${person.id}')" class="w-full py-2.5 px-3 rounded-xl bg-[#128C7E] hover:bg-[#075E54] text-white font-bold text-xs sm:text-sm flex items-center justify-center space-x-1.5 shadow-xs transition active:scale-98">
-                            <span>ഖത്തീബ് ഉസ്താദിന് വാട്സാപ്പിൽ അയക്കുക</span>
-                        </button>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        /* ==========================================================================
-           WHATSAPP SHARING & COMBINED DUA REPORT BUILDER
-           ========================================================================== */
-        function saveUsthadPhone() {
-            const raw = document.getElementById('usthadPhoneInput').value.trim();
-            // Strip spaces, dashes, plus signs
-            const cleaned = raw.replace(/[^0-9]/g, '');
-            usthadPhone = cleaned;
-            localStorage.setItem(STORAGE_KEYS.USTHAD_PHONE, usthadPhone);
-            showToast(usthadPhone ? 'ഖത്തീബ് ഉസ്താദിന്റെ നമ്പർ സേവ് ചെയ്തു' : 'നമ്പർ ഒഴിവാക്കി');
-        }
-
-        function openWhatsAppWithText(messageText) {
-            const encoded = encodeURIComponent(messageText);
-            const url = usthadPhone
-                ? `https://wa.me/${usthadPhone}?text=${encoded}`
-                : `https://wa.me/?text=${encoded}`;
-            window.open(url, '_blank');
-        }
-
-        function shareSingleSavedToWhatsApp(id) {
-            const item = savedCounters.find(x => x.id === id);
-            if (!item) return;
-
-            let msg = `അസ്സലാമു അലൈക്കും വറഹ്മത്തുള്ളാഹ്,\n`;
-            msg += `*കള്ളാർ മുസ്ലിം ജമാഅത്ത്* ഖത്തീബ് ഉസ്താദിന്റെ പ്രത്യേക ദുആയിൽ ഉൾപ്പെടുത്താൻ അപേക്ഷിക്കുന്നു.\n\n`;
-            msg += `📿 *ദിക്ർ / സ്വലാത്ത്:* ${item.dikrName}\n`;
-            msg += `🔢 *ചൊല്ലിയ എണ്ണം:* ${formatCount(item.count)}\n`;
-            if (item.note) {
-                msg += `🤲 *നിയ്യത്ത് / പേര്:* ${item.note}\n`;
-            }
-            if (senderName) {
-                msg += `\n- ${senderName}`;
-            }
-
-            openWhatsAppWithText(msg);
-        }
-
-        function shareSingleKhatmToWhatsApp(personId) {
-            const person = khatmRecords.find(p => p.id === personId);
-            if (!person) return;
-
-            const doneCount = person.completedJuz.length;
-            const totalKhatms = person.completedKhatmsCount || 0;
-
-            let msg = `അസ്സലാമു അലൈക്കും വറഹ്മത്തുള്ളാഹ്,\n`;
-            msg += `*കള്ളാർ മുസ്ലിം ജമാഅത്ത്* ഖത്തീബ് ഉസ്താദിന്റെ പ്രത്യേക ദുആയിൽ ഉൾപ്പെടുത്താൻ അപേക്ഷിക്കുന്നു.\n\n`;
-            msg += `📖 *മരണപ്പെട്ടവർക്കായുള്ള ഖത്മ് ഖുർആൻ*\n`;
-            msg += `👤 *പേര്:* ${person.name}${person.relation ? ' (' + person.relation + ')' : ''}\n`;
-            if (totalKhatms > 0) {
-                msg += `✅ *പൂർത്തിയാക്കിയ ഖത്മുകൾ:* ${totalKhatms}\n`;
-            }
-            msg += `📊 *നിലവിലെ പുരോഗതി:* ${doneCount} / 30 ജുസ്അ്\n`;
-            if (senderName) {
-                msg += `\n- ${senderName}`;
-            }
-
-            openWhatsAppWithText(msg);
-        }
-
-        function renderWhatsAppReportTab() {
-            document.getElementById('usthadPhoneInput').value = usthadPhone;
-            document.getElementById('senderNameInput').value = senderName;
-
-            const listContainer = document.getElementById('reportSelectionList');
-            let itemsHTML = '';
-
-            // Add active counter if count > 0
-            if (appState.count > 0) {
-                itemsHTML += `
-                    <label class="flex items-start space-x-2.5 p-2.5 rounded-xl bg-amber-50/70 border border-amber-200 cursor-pointer">
-                        <input type="checkbox" class="report-item-chk mt-1 w-4 h-4 accent-emerald-700" checked
-                            data-type="active"
-                            onchange="updateReportPreview()">
-                        <div class="text-xs">
-                            <span class="font-extrabold text-emerald-950 block">${escapeHTML(appState.dikrName)} (ഇപ്പോൾ ചൊല്ലിയത്)</span>
-                            <span class="text-emerald-800 font-bold">എണ്ണം: ${formatCount(appState.count)}</span>
-                            ${appState.dedicationNote ? `<span class="block text-slate-600">നിയ്യത്ത്: ${escapeHTML(appState.dedicationNote)}</span>` : ''}
-                        </div>
-                    </label>
-                `;
-            }
-
-            // Add Saved Dhikrs
-            savedCounters.forEach(item => {
-                itemsHTML += `
-                    <label class="flex items-start space-x-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
-                        <input type="checkbox" class="report-item-chk mt-1 w-4 h-4 accent-emerald-700" checked
-                            data-type="saved" data-id="${item.id}"
-                            onchange="updateReportPreview()">
-                        <div class="text-xs">
-                            <span class="font-extrabold text-emerald-950 block">${escapeHTML(item.dikrName)}</span>
-                            <span class="text-emerald-800 font-bold">എണ്ണം: ${formatCount(item.count)}</span>
-                            ${item.note ? `<span class="block text-slate-600">നിയ്യത്ത്: ${escapeHTML(item.note)}</span>` : ''}
-                        </div>
-                    </label>
-                `;
-            });
-
-            // Add Khatham Records
-            khatmRecords.forEach(person => {
-                const doneCount = person.completedJuz.length;
-                const totalKhatms = person.completedKhatmsCount || 0;
-                itemsHTML += `
-                    <label class="flex items-start space-x-2.5 p-2.5 rounded-xl bg-emerald-50/50 border border-emerald-200 cursor-pointer">
-                        <input type="checkbox" class="report-item-chk mt-1 w-4 h-4 accent-emerald-700" checked
-                            data-type="khatm" data-id="${person.id}"
-                            onchange="updateReportPreview()">
-                        <div class="text-xs">
-                            <span class="font-extrabold text-emerald-950 block">ഖത്മ് ഖുർആൻ: ${escapeHTML(person.name)}</span>
-                            <span class="text-emerald-800 font-bold">
-                                ${totalKhatms > 0 ? `${totalKhatms} ഖത്മ് പൂർത്തിയായി, ` : ''}${doneCount}/30 ജുസ്അ്
-                            </span>
-                        </div>
-                    </label>
-                `;
-            });
-
-            if (!itemsHTML) {
-                itemsHTML = `<p class="text-xs text-slate-500 text-center py-3">സേവ് ചെയ്ത ദിക്റുകളോ ഖത്മുകളോ ഇല്ല. താഴെ ദുആ ആവശ്യങ്ങൾ നേരിട്ട് എഴുതി അയക്കാം.</p>`;
-            }
-
-            listContainer.innerHTML = itemsHTML;
-            updateReportPreview();
-        }
-
-        function toggleSelectAllReportItems() {
-            const checkboxes = document.querySelectorAll('.report-item-chk');
-            const allChecked = Array.from(checkboxes).every(cb => cb.checked);
-            checkboxes.forEach(cb => cb.checked = !allChecked);
-            updateReportPreview();
-        }
-
-        function buildCombinedWhatsAppMessage() {
-            senderName = document.getElementById('senderNameInput').value.trim();
-            localStorage.setItem(STORAGE_KEYS.SENDER_NAME, senderName);
-            const extraDua = document.getElementById('extraDuaNamesInput').value.trim();
-
-            const selectedDhikrs = [];
-            const selectedKhatms = [];
-
-            document.querySelectorAll('.report-item-chk:checked').forEach(cb => {
-                const type = cb.getAttribute('data-type');
-                const id = cb.getAttribute('data-id');
-
-                if (type === 'active' && appState.count > 0) {
-                    selectedDhikrs.push(`• ${appState.dikrName}: *${formatCount(appState.count)}*${appState.dedicationNote ? ' (' + appState.dedicationNote + ')' : ''}`);
-                } else if (type === 'saved') {
-                    const item = savedCounters.find(x => x.id === id);
-                    if (item) {
-                        selectedDhikrs.push(`• ${item.dikrName}: *${formatCount(item.count)}*${item.note ? ' (' + item.note + ')' : ''}`);
-                    }
-                } else if (type === 'khatm') {
-                    const person = khatmRecords.find(p => p.id === id);
-                    if (person) {
-                        const totalK = person.completedKhatmsCount || 0;
-                        const status = totalK > 0
-                            ? `${totalK} ഖത്മ് പൂർത്തിയായി (${person.completedJuz.length}/30 ജുസ്അ്)`
-                            : `${person.completedJuz.length}/30 ജുസ്അ്`;
-                        selectedKhatms.push(`• ${person.name}${person.relation ? ' (' + person.relation + ')' : ''} - *${status}*`);
-                    }
-                }
-            });
-
-            let msg = `അസ്സലാമു അലൈക്കും വറഹ്മത്തുള്ളാഹ്,\n`;
-            msg += `*കള്ളാർ മുസ്ലിം ജമാഅത്ത്* ഖത്തീബ് ഉസ്താദിന്റെ പ്രത്യേക ദുആയിൽ ഉൾപ്പെടുത്താൻ അപേക്ഷിക്കുന്നു.\n`;
-
-            if (selectedDhikrs.length > 0) {
-                msg += `\n📿 *ചൊല്ലിയ ദിക്റുകളും സ്വലാത്തുകളും:*\n${selectedDhikrs.join('\n')}\n`;
-            }
-
-            if (selectedKhatms.length > 0) {
-                msg += `\n📖 *മരണപ്പെട്ടവർക്കായുള്ള ഖത്മ് ഖുർആൻ:*\n${selectedKhatms.join('\n')}\n`;
-            }
-
-            if (extraDua) {
-                msg += `\n🤲 *പ്രത്യേക ദുആ ആവശ്യങ്ങൾ / മരണപ്പെട്ടവരുടെ പേരുകൾ:*\n${extraDua}\n`;
-            }
-
-            if (senderName) {
-                msg += `\nഎന്ന്,\n*${senderName}*`;
-            }
-
-            return msg;
-        }
-
-        function updateReportPreview() {
-            const msg = buildCombinedWhatsAppMessage();
-            document.getElementById('whatsappPreviewBox').textContent = msg;
-        }
-
-        function sendCombinedReportToWhatsApp() {
-            const msg = buildCombinedWhatsAppMessage();
-            openWhatsAppWithText(msg);
-        }
-
-        function copyReportToClipboard() {
-            const msg = buildCombinedWhatsAppMessage();
-            const tempTextArea = document.createElement('textarea');
-            tempTextArea.value = msg;
-            document.body.appendChild(tempTextArea);
-            tempTextArea.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempTextArea);
-            showToast('സന്ദേശം കോപ്പി ചെയ്തു');
-        }
-
-        /* ==========================================================================
-           ADHKAR & SWALATH READER (അദ്കാറുകളും സ്വലാത്തുകളും)
-           ========================================================================== */
-        function renderAdhkarList() {
-            const container = document.getElementById('adhkarCardsContainer');
-            container.innerHTML = ADHKAR_COLLECTION.map((item, index) => `
-                <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-100 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <h3 class="text-sm sm:text-base font-extrabold text-emerald-950">${item.title}</h3>
-                        <span class="text-[11px] font-bold bg-emerald-50 text-emerald-800 px-2.5 py-1 rounded-lg border border-emerald-200">
-                            ${item.recommended}
-                        </span>
-                    </div>
-
-                    <div class="bg-amber-50/60 rounded-xl p-3.5 border border-amber-200/70">
-                        <p class="arabic-text text-xl sm:text-2xl text-emerald-950 font-bold text-right">
-                            ${item.arabic}
-                        </p>
-                    </div>
-
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        <span class="font-bold text-slate-800">അർത്ഥം:</span> ${item.meaning}
-                    </p>
-
-                    <button onclick="loadAdhkarToCounter(${index})" class="w-full py-2.5 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs sm:text-sm flex items-center justify-center space-x-2 transition active:scale-98">
-                        <span>ഇത് കൗണ്ടറിൽ എണ്ണി ചൊല്ലുക →</span>
-                    </button>
-                </div>
-            `).join('');
-        }
-
-        function loadAdhkarToCounter(index) {
-            const item = ADHKAR_COLLECTION[index];
-            if (!item) return;
-
-            if (isAutoRunning) stopAutoMode();
-
-            const selectEl = document.getElementById('dikrSelect');
-            const optionExists = Array.from(selectEl.options).some(opt => opt.value === item.counterName);
-
-            appState.count = 0;
-            appState.loadedSavedId = null;
-            appState.dedicationNote = '';
-
-            if (optionExists) {
-                appState.selectValue = item.counterName;
-                appState.dikrName = item.counterName;
-            } else {
-                appState.selectValue = 'custom';
-                appState.customName = item.counterName;
-                appState.dikrName = item.counterName;
-            }
-
-            saveStateToStorage();
-            renderCounterUI();
-            switchTab('counter');
-            showToast(`"${item.title}" കൗണ്ടറിലേക്ക് മാറ്റി`);
-        }
-
-        /* ==========================================================================
-           UTILITIES: CONFIRMATION MODAL, TOAST, ESCAPE HTML
-           ========================================================================== */
-        function openConfirmDialog(title, message, onConfirmCallback) {
-            document.getElementById('confirmTitle').textContent = title;
-            document.getElementById('confirmMessage').textContent = message;
-            pendingConfirmAction = onConfirmCallback;
-            document.getElementById('confirmDialog').classList.remove('hidden');
-
-            document.getElementById('confirmActionBtn').onclick = function() {
-                if (pendingConfirmAction) pendingConfirmAction();
-                closeConfirmDialog();
-            };
-        }
-
-        function closeConfirmDialog() {
-            document.getElementById('confirmDialog').classList.add('hidden');
-            pendingConfirmAction = null;
-        }
-
-        let toastTimer = null;
-        function showToast(msg) {
-            const toast = document.getElementById('toastMessage');
-            toast.textContent = msg;
-            toast.classList.remove('opacity-0', 'pointer-events-none');
-            toast.classList.add('opacity-100');
-
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.remove('opacity-100');
-                toast.classList.add('opacity-0', 'pointer-events-none');
-            }, 2400);
-        }
-
-        function escapeHTML(str) {
-            if (!str) return '';
-            return str.replace(/[&<>'"]/g, tag => ({
-                '&': '&amp;',
-                '<': '&lt;',
-                '>': '&gt;',
-                "'": '&#39;',
-                '"': '&quot;'
-            }[tag] || tag));
-        }
-    </script>
+            <div class="juz-grid">${juzButtons}</div>
+            ${isAll30 ? `<button class="btn-3d btn-gold" style="width:100%; margin-bottom:8px;" onclick="completeKhathamCycle(${k.id})">🎉 ഖത്മ് പൂർത്തിയായി! അടുത്തത് തുടങ്ങുക</button>` : ""}
+            <button class="btn-3d btn-wa" style="padding:10px; font-size:0.88rem;" onclick="sendSingleKhathamWA(${k.id})">📲 ഈ ഖത്മ് വാട്സാപ്പിൽ അയക്കുക</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // WhatsApp Integration
+    function savePhone() {
+      state.usthadPhone = document.getElementById("usthadPhone").value.trim();
+      saveState();
+    }
+
+    function saveSenderName() {
+      state.senderName = document.getElementById("senderName").value.trim();
+      saveState();
+    }
+
+    function renderWhatsAppSelector() {
+      const container = document.getElementById("waSelectionList");
+      let html = "";
+
+      if (state.currentCount > 0) {
+        html += `
+          <label class="wa-check-item">
+            <input type="checkbox" class="wa-item-chk" checked data-text="• ${escapeHtml(getActiveDikrName())}: ${state.currentCount.toLocaleString()}">
+            <span>ഇപ്പോൾ ചൊല്ലിയത്: ${escapeHtml(getActiveDikrName())} (${state.currentCount.toLocaleString()})</span>
+          </label>
+        `;
+      }
+
+      state.savedDikrs.forEach(d => {
+        const noteTxt = d.note ? ` (${d.note})` : "";
+        html += `
+          <label class="wa-check-item">
+            <input type="checkbox" class="wa-item-chk" checked data-text="• ${escapeHtml(d.dikr)}${escapeHtml(noteTxt)}: ${d.count.toLocaleString()}">
+            <span>${escapeHtml(d.dikr)}${escapeHtml(noteTxt)} — <b>${d.count.toLocaleString()}</b></span>
+          </label>
+        `;
+      });
+
+      state.khathams.forEach(k => {
+        const summary = `ഖത്മ് ഖുർആൻ (${k.name}): പൂർത്തിയായ ഖത്മ് = ${k.completedCount || 0}, നിലവിൽ ${k.juz.length}/30 ജുസ്അ്`;
+        html += `
+          <label class="wa-check-item">
+            <input type="checkbox" class="wa-item-chk" checked data-text="• ${escapeHtml(summary)}">
+            <span>📖 ${escapeHtml(summary)}</span>
+          </label>
+        `;
+      });
+
+      if (!html) {
+        html = `<p style="font-size:0.85rem; color:#64748b;">സേവ് ചെയ്ത ദിക്റുകളോ ഖത്മുകളോ ഇല്ല. താഴെ ദുആ ആവശ്യങ്ങൾ എഴുതി നേരിട്ട് അയക്കാം.</p>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function openWhatsAppWithText(msg) {
+      const phone = (state.usthadPhone || "").replace(/[^0-9]/g, "");
+      const encoded = encodeURIComponent(msg);
+      const url = phone ? `https://wa.me/${phone}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+      window.open(url, "_blank");
+    }
+
+    function sendSingleDikrWA(id) {
+      const d = state.savedDikrs.find(x => x.id === id);
+      if (!d) return;
+      const sender = state.senderName ? `\nഅയക്കുന്നത്: ${state.senderName}` : "";
+      const note = d.note ? `\nഉദ്ദേശ്യം/പേര്: ${d.note}` : "";
+      const msg = `*അസ്സലാമു അലൈക്കും ഉസ്താദ്*\n*കള്ളാർ മുസ്ലിം ജമാഅത്ത് - ദിക്ർ റിപ്പോർട്ട്*\n\n📿 ${d.dikr}\n🔢 എണ്ണം: *${d.count.toLocaleString()}*${note}${sender}\n\nദുആയിൽ ഉൾപ്പെടുത്തണമെന്ന് അപേക്ഷിക്കുന്നു.`;
+      openWhatsAppWithText(msg);
+    }
+
+    function sendSingleKhathamWA(id) {
+      const k = state.khathams.find(x => x.id === id);
+      if (!k) return;
+      const sender = state.senderName ? `\nഅയക്കുന്നത്: ${state.senderName}` : "";
+      const msg = `*അസ്സലാമു അലൈക്കും ഉസ്താദ്*\n*കള്ളാർ മുസ്ലിം ജമാഅത്ത് - ഖത്മ് ഖുർആൻ*\n\n🕊️ മരണപ്പെട്ടയാളുടെ പേര്: *${k.name}*\n📖 പൂർത്തിയായ ഖത്മ്: *${k.completedCount || 0}*\n📑 നിലവിൽ ഓതിയ ജുസ്അ്: *${k.juz.length}/30*${sender}\n\nമർഹൂമിന്റെ പരലോക മോക്ഷത്തിനായി ദുആ ചെയ്യണമെന്ന് അപേക്ഷിക്കുന്നു.`;
+      openWhatsAppWithText(msg);
+    }
+
+    function sendWhatsAppReport() {
+      const checked = Array.from(document.querySelectorAll(".wa-item-chk:checked")).map(el => el.getAttribute("data-text"));
+      const dua = document.getElementById("duaNotes").value.trim();
+      const sender = document.getElementById("senderName").value.trim();
+
+      if (!checked.length && !dua) {
+        showToast("അയക്കാനുള്ള വിവരങ്ങളോ ദുആയോ ചേർക്കുക");
+        return;
+      }
+
+      let msg = `*അസ്സലാമു അലൈക്കും ഉസ്താദ്*\n*കള്ളാർ മുസ്ലിം ജമാഅത്ത്*\n`;
+      if (sender) msg += `👤 അയക്കുന്നത്: *${sender}*\n`;
+      msg += `\n`;
+
+      if (checked.length) {
+        msg += `*ചൊല്ലിയ ദിക്റുകൾ / ഖത്മ് ഖുർആൻ:*\n${checked.join("\n")}\n\n`;
+      }
+
+      if (dua) {
+        msg += `*പ്രത്യേക ദുആ ആവശ്യങ്ങൾ / മരണപ്പെട്ടവരുടെ പേരുകൾ:*\n${dua}\n\n`;
+      }
+
+      msg += `എല്ലാവരെയും ദുആയിൽ ഉൾപ്പെടുത്തണമെന്ന് അപേക്ഷിക്കുന്നു. ആമീൻ.`;
+      openWhatsAppWithText(msg);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    loadState();
+  </script>
 </body>
 </html>
